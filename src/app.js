@@ -368,36 +368,55 @@ function wallStatus(html) {
   document.getElementById("wall-status").innerHTML = html;
 }
 
-// 共有が失敗したとき: 状況を必ず画面に出し、次の手を案内する
+// claude.ai公式の保存API（Artifactはサンドボックス内で動くため、通常のダウンロードや共有は効かない）
+function capDownloads() {
+  return (window.claude && window.claude.downloads) || null;
+}
+
+async function capSave(name, blob) {
+  try {
+    await capDownloads().save({ filename: name, data: blob });
+    return { ok: true };
+  } catch (e) {
+    return { ok: false, why: (e && e.code) || "unavailable" };
+  }
+}
+
+const FILES_TO_PHOTOS_GUIDE =
+  '<br>📷 写真アプリに入れるには: <b>「ファイル」アプリ →「ダウンロード」</b>を開く → 右上「…」→「選択」で画像を全部選ぶ → 共有ボタン → <b>「画像を保存」</b>やで。';
+
+// 保存経路: ①OS共有シート → ②claude.ai保存API → ③通常ダウンロード。結果は必ず画面に出す
 async function saveWithFeedback(files, blobs) {
   const res = await shareFiles(files);
   if (res.ok) {
     if (!res.aborted) wallStatus("共有シートで<b>「画像を保存」</b>を選んでな。写真アプリに入るで。");
     return;
   }
-  const standalone = navigator.standalone === true;
-  if (standalone) {
-    wallStatus(
-      "あかん、ホーム画面アプリ版やとiOSの制限で共有シートが開かれへんみたいや（原因: " + res.why + "）。<br>" +
-      "<b>Safariでこのページを開いて</b>もう一回試してみてな。" +
-      '<button id="copy-url-btn" class="mini-btn">🔗 URLをコピー</button>'
-    );
-    const btn = document.getElementById("copy-url-btn");
-    btn.addEventListener("click", async () => {
-      try {
-        await navigator.clipboard.writeText(location.href);
-        btn.textContent = "✅ コピーしたで";
-      } catch (e) {
-        btn.textContent = location.href;
+  if (capDownloads()) {
+    let saved = 0;
+    for (const b of blobs) {
+      wallStatus(`保存の確認ダイアログを出してるで… (${saved + 1} / ${blobs.length}枚目)`);
+      let r = await capSave(b.name, b.blob);
+      if (!r.ok && r.why === "rate_limited") {
+        await new Promise((w) => setTimeout(w, 3000));
+        r = await capSave(b.name, b.blob);
       }
-    });
+      if (r.ok) { saved++; continue; }
+      if (r.why === "declined") {
+        wallStatus(saved > 0 ? `${saved}枚保存したところでやめたで。` + FILES_TO_PHOTOS_GUIDE : "保存をキャンセルしたみたいや。");
+        return;
+      }
+      wallStatus(`保存でエラーが出た（原因: ${r.why}）。${saved}枚は保存済みや。` + (saved > 0 ? FILES_TO_PHOTOS_GUIDE : ""));
+      return;
+    }
+    wallStatus(`✅ ${saved}枚保存できたで！iPhoneやと「ファイル」アプリの「ダウンロード」に入ってる。` + FILES_TO_PHOTOS_GUIDE);
     return;
   }
   for (const b of blobs) {
     downloadBlob(b.blob, b.name);
     await new Promise((r) => setTimeout(r, 250));
   }
-  wallStatus("共有シートが使えへん環境やった（原因: " + res.why + "）ので、ダウンロード保存にしたで。iPhoneなら「ファイル」アプリ →「ダウンロード」に入ってる。PCならダウンロードフォルダや。");
+  wallStatus("ダウンロード保存にしたで（共有シート不可: " + res.why + "）。iPhoneなら「ファイル」アプリ →「ダウンロード」、PCならダウンロードフォルダに入ってる。");
 }
 
 document.getElementById("wall-save-btn").addEventListener("click", () => {
