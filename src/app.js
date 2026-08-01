@@ -108,3 +108,95 @@ document.getElementById("filter-cat").addEventListener("change", (e) => { filter
 document.getElementById("filter-weak").addEventListener("change", (e) => { weakOnly = e.target.checked; cardIndex = 0; renderCard(); });
 
 renderCard();
+
+// ===== クイズ画面 =====
+const QUIZ_LEN = 10;
+let quiz = null; // { words, index, correct }
+
+function fmtTotalStats() {
+  const s = store.stats();
+  if (s.total === 0) return "累計成績: まだ記録なし";
+  return `累計成績: ${s.correct} / ${s.total} 問正解（正解率 ${Math.round((s.correct / s.total) * 100)}%）`;
+}
+
+function showQuizPanel(name) {
+  ["quiz-start", "quiz-question", "quiz-result"].forEach((id) => {
+    document.getElementById(id).hidden = id !== name;
+  });
+}
+
+function startQuiz() {
+  quiz = {
+    words: pickQuizWords(WORDS, store.weak(), QUIZ_LEN, Math.random),
+    index: 0,
+    correct: 0,
+  };
+  renderQuestion();
+  showQuizPanel("quiz-question");
+}
+
+function renderQuestion() {
+  const w = quiz.words[quiz.index];
+  const { choices, answerIndex } = makeChoices(w, WORDS, Math.random);
+  const el = document.getElementById("quiz-question");
+  el.innerHTML = `
+    <p class="quiz-progress">${quiz.index + 1} / ${quiz.words.length} 問目</p>
+    <h2 class="word quiz-word">${esc(w.word)} ${speakBtn(w.word)}</h2>
+    <p class="ipa">${esc(w.ipa)} <span class="pos">${esc(w.pos)}</span></p>
+    <div class="choices">
+      ${choices.map((c, i) => `<button class="choice-btn" data-i="${i}">${esc(c)}</button>`).join("")}
+    </div>
+    <div id="quiz-feedback"></div>`;
+  el.querySelectorAll(".speak-btn").forEach((b) => b.addEventListener("click", () => speak(b.dataset.say)));
+  el.querySelectorAll(".choice-btn").forEach((btn) => {
+    btn.addEventListener("click", () => answerQuestion(w, btn, answerIndex, el));
+  });
+}
+
+function answerQuestion(w, btn, answerIndex, el) {
+  const picked = Number(btn.dataset.i);
+  const ok = picked === answerIndex;
+  el.querySelectorAll(".choice-btn").forEach((b) => {
+    b.disabled = true;
+    const i = Number(b.dataset.i);
+    if (i === answerIndex) b.classList.add("correct");
+    else if (i === picked) b.classList.add("wrong");
+  });
+  store.addResult(ok);
+  if (ok) quiz.correct++;
+  else store.addWeak(w.id);
+  const ex = w.examples[0];
+  const fb = document.getElementById("quiz-feedback");
+  fb.innerHTML = `
+    <p class="verdict ${ok ? "ok" : "ng"}">${ok ? "正解！ええ感じや🎉" : "残念！⭐苦手に追加しといたで"}</p>
+    ${ok ? "" : `<div class="example review"><p class="en">${esc(ex.en)}</p><p class="ja">${esc(ex.ja)}</p></div>`}
+    <button id="quiz-next-btn" class="primary-btn">${quiz.index + 1 >= quiz.words.length ? "結果を見る" : "次の問題 →"}</button>`;
+  document.getElementById("quiz-next-btn").addEventListener("click", () => {
+    quiz.index++;
+    if (quiz.index >= quiz.words.length) renderQuizResult();
+    else renderQuestion();
+  });
+}
+
+function renderQuizResult() {
+  const el = document.getElementById("quiz-result");
+  const n = quiz.words.length;
+  const c = quiz.correct;
+  const cheer = c === n ? "全問正解！天才か！🏆" : c >= n * 0.7 ? "ええ調子や！💪" : "苦手を復習してリベンジや🔥";
+  el.innerHTML = `
+    <h2>結果発表</h2>
+    <p class="quiz-score">${c} / ${n} 問正解</p>
+    <p class="quiz-cheer">${cheer}</p>
+    <p class="quiz-stats">${fmtTotalStats()}</p>
+    <button id="quiz-again-btn" class="primary-btn">もう一回</button>`;
+  document.getElementById("quiz-again-btn").addEventListener("click", startQuiz);
+  showQuizPanel("quiz-result");
+}
+
+document.getElementById("quiz-start-btn").addEventListener("click", startQuiz);
+document.getElementById("quiz-total-stats").textContent = fmtTotalStats();
+document.querySelector('#tabs button[data-tab="quiz"]').addEventListener("click", () => {
+  document.getElementById("quiz-total-stats").textContent = fmtTotalStats();
+});
+// クイズで苦手が増えた直後に単語帳へ戻ったとき表示を最新化する
+document.querySelector('#tabs button[data-tab="cards"]').addEventListener("click", renderCard);

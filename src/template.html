@@ -23,7 +23,16 @@
       <button id="next-btn">次へ →</button>
     </div>
   </section>
-  <section id="view-quiz" hidden></section>
+  <section id="view-quiz" hidden>
+    <div id="quiz-start" class="card quiz-panel">
+      <h2>4択クイズ</h2>
+      <p id="quiz-total-stats" class="quiz-stats"></p>
+      <p class="quiz-note">⭐苦手マークの単語が優先して出るで。間違えたら自動で苦手入りや。</p>
+      <button id="quiz-start-btn" class="primary-btn">クイズを始める（10問）</button>
+    </div>
+    <div id="quiz-question" class="card quiz-panel" hidden></div>
+    <div id="quiz-result" class="card quiz-panel" hidden></div>
+  </section>
   <section id="view-wall" hidden></section>
 </main>
 <script>
