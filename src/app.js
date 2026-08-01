@@ -32,13 +32,19 @@ const store = (() => {
 
 // ===== 発音 (Web Speech API) =====
 const canSpeak = "speechSynthesis" in window;
-function speak(text) {
+function speak(text, rate) {
   if (!canSpeak) return;
   speechSynthesis.cancel();
   const u = new SpeechSynthesisUtterance(text);
   u.lang = "en-US";
-  u.rate = 0.95;
+  u.rate = rate || 0.95;
   speechSynthesis.speak(u);
+}
+
+function bindSpeakButtons(rootEl) {
+  rootEl.querySelectorAll(".speak-btn").forEach((b) => {
+    b.addEventListener("click", () => speak(b.dataset.say, b.dataset.slow ? 0.55 : undefined));
+  });
 }
 
 // ===== タブ切替 =====
@@ -66,7 +72,10 @@ function visibleWords() {
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
 function speakBtn(text) {
-  return `<button class="speak-btn" data-say="${esc(text).replace(/"/g, "&quot;")}" ${canSpeak ? "" : "disabled"}>🔊</button>`;
+  const t = esc(text).replace(/"/g, "&quot;");
+  const dis = canSpeak ? "" : "disabled";
+  return `<button class="speak-btn" data-say="${t}" title="発音" ${dis}>🔊</button>` +
+    `<button class="speak-btn" data-say="${t}" data-slow="1" title="ゆっくり発音" ${dis}>🐢</button>`;
 }
 
 function renderCard() {
@@ -99,7 +108,7 @@ function renderCard() {
     </div>`;
   posEl.textContent = (cardIndex + 1) + " / " + words.length;
   cardEl.querySelector("#weak-toggle").addEventListener("click", () => { store.toggleWeak(w.id); renderCard(); });
-  cardEl.querySelectorAll(".speak-btn").forEach((b) => b.addEventListener("click", () => speak(b.dataset.say)));
+  bindSpeakButtons(cardEl);
 }
 
 document.getElementById("prev-btn").addEventListener("click", () => { cardIndex--; renderCard(); });
@@ -147,7 +156,7 @@ function renderQuestion() {
       ${choices.map((c, i) => `<button class="choice-btn" data-i="${i}">${esc(c)}</button>`).join("")}
     </div>
     <div id="quiz-feedback"></div>`;
-  el.querySelectorAll(".speak-btn").forEach((b) => b.addEventListener("click", () => speak(b.dataset.say)));
+  bindSpeakButtons(el);
   el.querySelectorAll(".choice-btn").forEach((btn) => {
     btn.addEventListener("click", () => answerQuestion(w, btn, answerIndex, el));
   });
@@ -334,40 +343,95 @@ document.getElementById("wall-target").addEventListener("change", (e) => {
 document.getElementById("wall-prev").addEventListener("click", () => { wallIndex--; renderWallPreview(); });
 document.getElementById("wall-next").addEventListener("click", () => { wallIndex++; renderWallPreview(); });
 
+// iPhoneでは共有シートの「画像を保存」で写真アプリに入る（blob画像の長押しでは保存できないため）
+async function shareFiles(files) {
+  if (navigator.canShare && navigator.canShare({ files })) {
+    try {
+      await navigator.share({ files });
+      return true;
+    } catch (e) {
+      return e && e.name === "AbortError"; // キャンセルは成功扱い（フォールバック不要）
+    }
+  }
+  return false;
+}
+
+function downloadBlob(blob, name) {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = name;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 30000);
+}
+
 document.getElementById("wall-save-btn").addEventListener("click", () => {
   const words = wallWords();
   if (words.length === 0) return;
   const w = words[wallIndex];
-  wallCanvas.toBlob((blob) => {
-    const a = document.createElement("a");
-    a.href = URL.createObjectURL(blob);
-    a.download = fileName(w);
-    a.click();
-    setTimeout(() => URL.revokeObjectURL(a.href), 30000);
+  wallCanvas.toBlob(async (blob) => {
+    const file = new File([blob], fileName(w), { type: "image/png" });
+    const shared = await shareFiles([file]);
+    if (!shared) downloadBlob(blob, fileName(w));
   }, "image/png");
 });
 
+const SHARE_CHUNK = 25;
+let galleryImgs = [];
 let galleryBusy = false;
+
 document.getElementById("wall-gallery-btn").addEventListener("click", async () => {
   if (galleryBusy) return;
   const words = wallWords();
   const gallery = document.getElementById("wall-gallery");
   if (words.length === 0) { gallery.innerHTML = "<p class='quiz-note'>該当する単語がないで。</p>"; return; }
   galleryBusy = true;
+  galleryImgs.forEach((x) => URL.revokeObjectURL(x.url));
+  galleryImgs = [];
   gallery.innerHTML = "<p class='quiz-note'>生成中… 0 / " + words.length + "</p>";
   const off = document.createElement("canvas");
   off.width = WALL_W; off.height = WALL_H;
   const octx = off.getContext("2d");
-  const imgs = [];
   for (let i = 0; i < words.length; i++) {
     drawWallpaper(octx, words[i]);
-    const url = await new Promise((res) => off.toBlob((b) => res(URL.createObjectURL(b)), "image/png"));
-    imgs.push({ url, w: words[i] });
+    const blob = await new Promise((res) => off.toBlob(res, "image/png"));
+    galleryImgs.push({ url: URL.createObjectURL(blob), blob, w: words[i] });
     gallery.firstChild.textContent = "生成中… " + (i + 1) + " / " + words.length;
     await new Promise((r) => setTimeout(r, 0));
   }
-  gallery.innerHTML = "<p class='quiz-note'>画像を長押し（PCは右クリック）して保存してな。iPhoneなら「\"写真\"に追加」やで。</p>" +
-    imgs.map((x) => `<img class="wall-thumb" src="${x.url}" alt="${esc(x.w.word)}">`).join("");
+  const chunks = [];
+  for (let i = 0; i < galleryImgs.length; i += SHARE_CHUNK) {
+    chunks.push([i, Math.min(i + SHARE_CHUNK, galleryImgs.length)]);
+  }
+  gallery.innerHTML =
+    "<p class='quiz-note'>下のボタン → 共有シートで<b>「画像を保存」</b>を選ぶと写真アプリに入るで。画像を1枚だけ保存したいときは、その画像をタップしてな。</p>" +
+    "<div class='wall-save-row'>" +
+    chunks.map(([from, to]) =>
+      `<button class="primary-btn save-chunk" data-from="${from}" data-to="${to}">📥 写真に保存${chunks.length > 1 ? `（${from + 1}〜${to}枚目）` : `（${to}枚）`}</button>`
+    ).join("") +
+    "</div>" +
+    galleryImgs.map((x, i) => `<img class="wall-thumb" src="${x.url}" data-i="${i}" alt="${esc(x.w.word)}">`).join("");
+  gallery.querySelectorAll(".save-chunk").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      const from = Number(btn.dataset.from);
+      const to = Number(btn.dataset.to);
+      const files = galleryImgs.slice(from, to).map((x) => new File([x.blob], fileName(x.w), { type: "image/png" }));
+      const shared = await shareFiles(files);
+      if (!shared) {
+        // 共有シート非対応 (PC等) は順次ダウンロード
+        for (const x of galleryImgs.slice(from, to)) {
+          downloadBlob(x.blob, fileName(x.w));
+          await new Promise((r) => setTimeout(r, 250));
+        }
+      }
+    });
+  });
+  gallery.querySelectorAll(".wall-thumb").forEach((img) => {
+    img.addEventListener("click", async () => {
+      const x = galleryImgs[Number(img.dataset.i)];
+      const shared = await shareFiles([new File([x.blob], fileName(x.w), { type: "image/png" })]);
+      if (!shared) downloadBlob(x.blob, fileName(x.w));
+    });
+  });
   galleryBusy = false;
 });
 

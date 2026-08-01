@@ -154,8 +154,10 @@ button:focus-visible, select:focus-visible, input:focus-visible {
 }
 .primary-btn.secondary { background: transparent; color: var(--accent); border: 2px solid var(--accent); }
 #wall-gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
-#wall-gallery .quiz-note { grid-column: 1 / -1; }
-.wall-thumb { width: 100%; border-radius: 10px; border: 1px solid var(--line); }
+#wall-gallery .quiz-note, .wall-save-row { grid-column: 1 / -1; }
+.wall-save-row { display: grid; gap: 8px; }
+.wall-save-row .primary-btn { margin-top: 0; }
+.wall-thumb { width: 100%; border-radius: 10px; border: 1px solid var(--line); cursor: pointer; }
 .wall-guide { margin-top: 18px; font-size: 14px; }
 .wall-guide summary { cursor: pointer; font-weight: 700; min-height: 40px; display: flex; align-items: center; }
 .wall-guide ol { padding-left: 20px; display: grid; gap: 6px; }
