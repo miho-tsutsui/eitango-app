@@ -153,6 +153,8 @@ button:focus-visible, select:focus-visible, input:focus-visible {
   box-shadow: 0 10px 30px rgba(26, 31, 60, .25);
 }
 .primary-btn.secondary { background: transparent; color: var(--accent); border: 2px solid var(--accent); }
+.save-chunk.done { background: var(--ok); border-color: var(--ok); color: #fff; }
+.save-chunk:disabled { opacity: .6; }
 #wall-gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
 #wall-gallery .quiz-note, .wall-save-row { grid-column: 1 / -1; }
 .wall-save-row { display: grid; gap: 8px; }
