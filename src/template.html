@@ -33,7 +33,41 @@
     <div id="quiz-question" class="card quiz-panel" hidden></div>
     <div id="quiz-result" class="card quiz-panel" hidden></div>
   </section>
-  <section id="view-wall" hidden></section>
+  <section id="view-wall" hidden>
+    <div class="card quiz-panel">
+      <h2>ロック画面壁紙メーカー</h2>
+      <p class="quiz-note">単語カードを壁紙画像にして、iPhoneの「写真シャッフル」に設定すると、画面を点けるたびに新しい単語が出るで。</p>
+      <div class="wall-controls">
+        <select id="wall-target">
+          <option value="all">すべての単語（100枚）</option>
+          <option value="weak">⭐苦手だけ</option>
+          <option value="it">IT系だけ</option>
+          <option value="exam">受験だけ</option>
+          <option value="daily">日常・熟語だけ</option>
+        </select>
+        <div class="wall-preview-nav">
+          <button id="wall-prev">←</button>
+          <span id="wall-pos">1 / 100</span>
+          <button id="wall-next">→</button>
+        </div>
+      </div>
+      <canvas id="wall-canvas" width="1179" height="2556"></canvas>
+      <button id="wall-save-btn" class="primary-btn">この1枚を保存</button>
+      <button id="wall-gallery-btn" class="primary-btn secondary">まとめて生成（ギャラリー表示）</button>
+      <div id="wall-gallery"></div>
+      <details class="wall-guide">
+        <summary>📱 iPhoneでの設定手順</summary>
+        <ol>
+          <li>生成した画像を保存する（ギャラリーの画像は長押し→「"写真"に追加」）</li>
+          <li>iPhoneの「写真」アプリでアルバムを作って（例:「単語帳」）、保存した画像を全部入れる</li>
+          <li>設定 → 壁紙 → 「+ 新しい壁紙を追加」→「写真シャッフル」</li>
+          <li>作ったアルバムから写真を選ぶ → シャッフルの頻度を「<b>ロック時</b>」にする</li>
+          <li>これで画面を点けるたびに新しい単語カードが表示されるで🎉</li>
+        </ol>
+        <p>覚えた単語を入れ替えたいときは、画像を再生成してアルバムを更新してな。</p>
+      </details>
+    </div>
+  </section>
 </main>
 <script>
 /*__DATA__*/

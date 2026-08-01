@@ -200,3 +200,175 @@ document.querySelector('#tabs button[data-tab="quiz"]').addEventListener("click"
 });
 // クイズで苦手が増えた直後に単語帳へ戻ったとき表示を最新化する
 document.querySelector('#tabs button[data-tab="cards"]').addEventListener("click", renderCard);
+
+// ===== 壁紙メーカー =====
+const WALL_W = 1179;
+const WALL_H = 2556;
+const wallCanvas = document.getElementById("wall-canvas");
+const wallCtx = wallCanvas.getContext("2d");
+let wallIndex = 0;
+let wallTarget = "all";
+
+function wallWords() {
+  if (wallTarget === "weak") return WORDS.filter((w) => store.isWeak(w.id));
+  if (wallTarget === "all") return WORDS;
+  return WORDS.filter((w) => w.cat === wallTarget);
+}
+
+// 英語はスペース区切り、日本語は1文字ずつ折り返す
+function wrapText(ctx, text, maxWidth) {
+  const tokens = [];
+  for (const chunk of text.split(" ")) {
+    if (/^[\x20-\x7e]+$/.test(chunk)) tokens.push({ t: chunk, sp: true });
+    else for (const ch of chunk) tokens.push({ t: ch, sp: false });
+  }
+  const lines = [];
+  let line = "";
+  for (const tok of tokens) {
+    const candidate = line === "" ? tok.t : (tok.sp ? line + " " + tok.t : line + tok.t);
+    if (ctx.measureText(candidate).width > maxWidth && line !== "") {
+      lines.push(line);
+      line = tok.t;
+    } else {
+      line = candidate;
+    }
+  }
+  if (line !== "") lines.push(line);
+  return lines;
+}
+
+function drawWallpaper(ctx, w) {
+  const grad = ctx.createLinearGradient(0, 0, 0, WALL_H);
+  grad.addColorStop(0, "#1a1f3c");
+  grad.addColorStop(1, "#2d1f3c");
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, WALL_W, WALL_H);
+  ctx.textAlign = "center";
+  const cx = WALL_W / 2;
+  const maxW = WALL_W - 140;
+  const jp = '-apple-system, "Hiragino Sans", sans-serif';
+
+  // 時計エリア(上部)を避け、カテゴリ表示は控えめに
+  ctx.fillStyle = "rgba(255,255,255,0.45)";
+  ctx.font = "500 40px " + jp;
+  ctx.fillText("📖 " + CAT_LABEL[w.cat], cx, 1150);
+
+  // 単語
+  ctx.fillStyle = "#ffffff";
+  let wordSize = 110;
+  ctx.font = "700 " + wordSize + "px " + jp;
+  while (ctx.measureText(w.word).width > maxW && wordSize > 56) {
+    wordSize -= 6;
+    ctx.font = "700 " + wordSize + "px " + jp;
+  }
+  ctx.fillText(w.word, cx, 1360);
+
+  // IPA + 品詞
+  ctx.fillStyle = "rgba(255,255,255,0.6)";
+  ctx.font = "400 54px " + jp;
+  ctx.fillText(w.ipa + "  ·  " + w.pos, cx, 1450);
+
+  // 意味
+  ctx.fillStyle = "#ffd97a";
+  ctx.font = "700 64px " + jp;
+  let y = 1590;
+  for (const line of wrapText(ctx, w.meaning, maxW).slice(0, 3)) {
+    ctx.fillText(line, cx, y);
+    y += 84;
+  }
+
+  // 例文 (1つ目)
+  const ex = w.examples[0];
+  y = Math.max(y + 60, 1830);
+  ctx.fillStyle = "rgba(255,255,255,0.92)";
+  ctx.font = "400 48px " + jp;
+  for (const line of wrapText(ctx, ex.en, maxW).slice(0, 4)) {
+    ctx.fillText(line, cx, y);
+    y += 64;
+  }
+  y += 24;
+  ctx.fillStyle = "rgba(255,255,255,0.55)";
+  ctx.font = "400 44px " + jp;
+  for (const line of wrapText(ctx, ex.ja, maxW).slice(0, 4)) {
+    ctx.fillText(line, cx, y);
+    y += 60;
+  }
+
+  // 苦手バッジ
+  if (store.isWeak(w.id)) {
+    ctx.fillStyle = "#e6a817";
+    ctx.font = "700 52px " + jp;
+    ctx.fillText("⭐ 苦手", cx, 2450);
+  }
+}
+
+function fileName(w) {
+  return "tango_" + w.id.replace(/[^a-z0-9]+/gi, "_") + ".png";
+}
+
+function renderWallPreview() {
+  const words = wallWords();
+  const posEl = document.getElementById("wall-pos");
+  if (words.length === 0) {
+    wallCtx.fillStyle = "#1a1f3c";
+    wallCtx.fillRect(0, 0, WALL_W, WALL_H);
+    wallCtx.fillStyle = "rgba(255,255,255,0.6)";
+    wallCtx.textAlign = "center";
+    wallCtx.font = '400 56px -apple-system, "Hiragino Sans", sans-serif';
+    wallCtx.fillText("該当する単語がないで", WALL_W / 2, 1300);
+    posEl.textContent = "0 / 0";
+    return;
+  }
+  if (wallIndex >= words.length) wallIndex = 0;
+  if (wallIndex < 0) wallIndex = words.length - 1;
+  drawWallpaper(wallCtx, words[wallIndex]);
+  posEl.textContent = (wallIndex + 1) + " / " + words.length;
+}
+
+document.getElementById("wall-target").addEventListener("change", (e) => {
+  wallTarget = e.target.value;
+  wallIndex = 0;
+  renderWallPreview();
+  document.getElementById("wall-gallery").innerHTML = "";
+});
+document.getElementById("wall-prev").addEventListener("click", () => { wallIndex--; renderWallPreview(); });
+document.getElementById("wall-next").addEventListener("click", () => { wallIndex++; renderWallPreview(); });
+
+document.getElementById("wall-save-btn").addEventListener("click", () => {
+  const words = wallWords();
+  if (words.length === 0) return;
+  const w = words[wallIndex];
+  wallCanvas.toBlob((blob) => {
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = fileName(w);
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 30000);
+  }, "image/png");
+});
+
+let galleryBusy = false;
+document.getElementById("wall-gallery-btn").addEventListener("click", async () => {
+  if (galleryBusy) return;
+  const words = wallWords();
+  const gallery = document.getElementById("wall-gallery");
+  if (words.length === 0) { gallery.innerHTML = "<p class='quiz-note'>該当する単語がないで。</p>"; return; }
+  galleryBusy = true;
+  gallery.innerHTML = "<p class='quiz-note'>生成中… 0 / " + words.length + "</p>";
+  const off = document.createElement("canvas");
+  off.width = WALL_W; off.height = WALL_H;
+  const octx = off.getContext("2d");
+  const imgs = [];
+  for (let i = 0; i < words.length; i++) {
+    drawWallpaper(octx, words[i]);
+    const url = await new Promise((res) => off.toBlob((b) => res(URL.createObjectURL(b)), "image/png"));
+    imgs.push({ url, w: words[i] });
+    gallery.firstChild.textContent = "生成中… " + (i + 1) + " / " + words.length;
+    await new Promise((r) => setTimeout(r, 0));
+  }
+  gallery.innerHTML = "<p class='quiz-note'>画像を長押し（PCは右クリック）して保存してな。iPhoneなら「\"写真\"に追加」やで。</p>" +
+    imgs.map((x) => `<img class="wall-thumb" src="${x.url}" alt="${esc(x.w.word)}">`).join("");
+  galleryBusy = false;
+});
+
+renderWallPreview();
