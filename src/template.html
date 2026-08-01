@@ -6,7 +6,23 @@
     <button data-tab="quiz">❓ クイズ</button>
     <button data-tab="wall">🖼 壁紙</button>
   </nav>
-  <section id="view-cards"></section>
+  <section id="view-cards">
+    <div class="filters">
+      <select id="filter-cat">
+        <option value="all">すべて</option>
+        <option value="it">IT系</option>
+        <option value="exam">受験</option>
+        <option value="daily">日常・熟語</option>
+      </select>
+      <label class="weak-filter"><input type="checkbox" id="filter-weak"> ⭐苦手だけ</label>
+    </div>
+    <div class="card" id="word-card"></div>
+    <div class="card-nav">
+      <button id="prev-btn">← 前へ</button>
+      <span id="card-pos">1 / 100</span>
+      <button id="next-btn">次へ →</button>
+    </div>
+  </section>
   <section id="view-quiz" hidden></section>
   <section id="view-wall" hidden></section>
 </main>
