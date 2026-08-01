@@ -345,15 +345,15 @@ document.getElementById("wall-next").addEventListener("click", () => { wallIndex
 
 // iPhoneでは共有シートの「画像を保存」で写真アプリに入る（blob画像の長押しでは保存できないため）
 async function shareFiles(files) {
-  if (navigator.canShare && navigator.canShare({ files })) {
-    try {
-      await navigator.share({ files });
-      return true;
-    } catch (e) {
-      return e && e.name === "AbortError"; // キャンセルは成功扱い（フォールバック不要）
-    }
+  if (!navigator.share) return { ok: false, why: "共有機能なし" };
+  if (navigator.canShare && !navigator.canShare({ files })) return { ok: false, why: "ファイル共有非対応" };
+  try {
+    await navigator.share({ files });
+    return { ok: true };
+  } catch (e) {
+    if (e && e.name === "AbortError") return { ok: true, aborted: true }; // キャンセルは成功扱い
+    return { ok: false, why: (e && e.name) || "不明なエラー" };
   }
-  return false;
 }
 
 function downloadBlob(blob, name) {
@@ -364,14 +364,49 @@ function downloadBlob(blob, name) {
   setTimeout(() => URL.revokeObjectURL(a.href), 30000);
 }
 
+function wallStatus(html) {
+  document.getElementById("wall-status").innerHTML = html;
+}
+
+// 共有が失敗したとき: 状況を必ず画面に出し、次の手を案内する
+async function saveWithFeedback(files, blobs) {
+  const res = await shareFiles(files);
+  if (res.ok) {
+    if (!res.aborted) wallStatus("共有シートで<b>「画像を保存」</b>を選んでな。写真アプリに入るで。");
+    return;
+  }
+  const standalone = navigator.standalone === true;
+  if (standalone) {
+    wallStatus(
+      "あかん、ホーム画面アプリ版やとiOSの制限で共有シートが開かれへんみたいや（原因: " + res.why + "）。<br>" +
+      "<b>Safariでこのページを開いて</b>もう一回試してみてな。" +
+      '<button id="copy-url-btn" class="mini-btn">🔗 URLをコピー</button>'
+    );
+    const btn = document.getElementById("copy-url-btn");
+    btn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(location.href);
+        btn.textContent = "✅ コピーしたで";
+      } catch (e) {
+        btn.textContent = location.href;
+      }
+    });
+    return;
+  }
+  for (const b of blobs) {
+    downloadBlob(b.blob, b.name);
+    await new Promise((r) => setTimeout(r, 250));
+  }
+  wallStatus("共有シートが使えへん環境やった（原因: " + res.why + "）ので、ダウンロード保存にしたで。iPhoneなら「ファイル」アプリ →「ダウンロード」に入ってる。PCならダウンロードフォルダや。");
+}
+
 document.getElementById("wall-save-btn").addEventListener("click", () => {
   const words = wallWords();
   if (words.length === 0) return;
   const w = words[wallIndex];
-  wallCanvas.toBlob(async (blob) => {
-    const file = new File([blob], fileName(w), { type: "image/png" });
-    const shared = await shareFiles([file]);
-    if (!shared) downloadBlob(blob, fileName(w));
+  wallCanvas.toBlob((blob) => {
+    const name = fileName(w);
+    saveWithFeedback([new File([blob], name, { type: "image/png" })], [{ blob, name }]);
   }, "image/png");
 });
 
@@ -411,25 +446,19 @@ document.getElementById("wall-gallery-btn").addEventListener("click", async () =
     "</div>" +
     galleryImgs.map((x, i) => `<img class="wall-thumb" src="${x.url}" data-i="${i}" alt="${esc(x.w.word)}">`).join("");
   gallery.querySelectorAll(".save-chunk").forEach((btn) => {
-    btn.addEventListener("click", async () => {
-      const from = Number(btn.dataset.from);
-      const to = Number(btn.dataset.to);
-      const files = galleryImgs.slice(from, to).map((x) => new File([x.blob], fileName(x.w), { type: "image/png" }));
-      const shared = await shareFiles(files);
-      if (!shared) {
-        // 共有シート非対応 (PC等) は順次ダウンロード
-        for (const x of galleryImgs.slice(from, to)) {
-          downloadBlob(x.blob, fileName(x.w));
-          await new Promise((r) => setTimeout(r, 250));
-        }
-      }
+    btn.addEventListener("click", () => {
+      const slice = galleryImgs.slice(Number(btn.dataset.from), Number(btn.dataset.to));
+      saveWithFeedback(
+        slice.map((x) => new File([x.blob], fileName(x.w), { type: "image/png" })),
+        slice.map((x) => ({ blob: x.blob, name: fileName(x.w) }))
+      );
     });
   });
   gallery.querySelectorAll(".wall-thumb").forEach((img) => {
-    img.addEventListener("click", async () => {
+    img.addEventListener("click", () => {
       const x = galleryImgs[Number(img.dataset.i)];
-      const shared = await shareFiles([new File([x.blob], fileName(x.w), { type: "image/png" })]);
-      if (!shared) downloadBlob(x.blob, fileName(x.w));
+      const name = fileName(x.w);
+      saveWithFeedback([new File([x.blob], name, { type: "image/png" })], [{ blob: x.blob, name }]);
     });
   });
   galleryBusy = false;
