@@ -124,21 +124,38 @@ function slideCard(dir) {
 document.getElementById("prev-btn").addEventListener("click", () => slideCard(-1));
 document.getElementById("next-btn").addEventListener("click", () => slideCard(1));
 
-// カードを横スワイプで前後移動（縦スクロールと区別するため横成分が明確な時だけ）
+// カードを横スワイプで前後移動。最初の動きで横/縦を判定し、
+// 横スワイプ中は縦スクロールを止める（passive:false + preventDefault が必要）
 (() => {
   const cardEl = document.getElementById("word-card");
-  let sx = 0, sy = 0;
+  let sx = 0, sy = 0, axis = null;
+  const reset = () => {
+    axis = null;
+    cardEl.style.transform = "";
+  };
   cardEl.addEventListener("touchstart", (e) => {
     sx = e.touches[0].clientX;
     sy = e.touches[0].clientY;
+    axis = null;
   }, { passive: true });
+  cardEl.addEventListener("touchmove", (e) => {
+    const dx = e.touches[0].clientX - sx;
+    const dy = e.touches[0].clientY - sy;
+    if (!axis && (Math.abs(dx) > 10 || Math.abs(dy) > 10)) {
+      axis = Math.abs(dx) > Math.abs(dy) ? "h" : "v";
+    }
+    if (axis === "h") {
+      e.preventDefault();
+      cardEl.style.transform = "translateX(" + dx * 0.4 + "px)";
+    }
+  }, { passive: false });
   cardEl.addEventListener("touchend", (e) => {
     const dx = e.changedTouches[0].clientX - sx;
-    const dy = e.changedTouches[0].clientY - sy;
-    if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) {
-      slideCard(dx < 0 ? 1 : -1);
-    }
+    const wasH = axis === "h";
+    reset();
+    if (wasH && Math.abs(dx) > 60) slideCard(dx < 0 ? 1 : -1);
   }, { passive: true });
+  cardEl.addEventListener("touchcancel", reset, { passive: true });
 })();
 
 // PCでは矢印キーでも移動できる
