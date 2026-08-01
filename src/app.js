@@ -62,9 +62,11 @@ document.querySelectorAll("#tabs button").forEach((btn) => {
 let filterCat = "all";
 let weakOnly = false;
 let cardIndex = 0;
+let cardOrder = WORDS; // シャッフルON時はランダム順の配列に差し替わる
+let shuffleOn = false;
 
 function visibleWords() {
-  return WORDS.filter((w) =>
+  return cardOrder.filter((w) =>
     (filterCat === "all" || w.cat === filterCat) && (!weakOnly || store.isWeak(w.id))
   );
 }
@@ -168,6 +170,14 @@ document.addEventListener("keydown", (e) => {
 });
 document.getElementById("filter-cat").addEventListener("change", (e) => { filterCat = e.target.value; cardIndex = 0; renderCard(); });
 document.getElementById("filter-weak").addEventListener("change", (e) => { weakOnly = e.target.checked; cardIndex = 0; renderCard(); });
+document.getElementById("shuffle-btn").addEventListener("click", (e) => {
+  shuffleOn = !shuffleOn;
+  cardOrder = shuffleOn ? shuffle(WORDS, Math.random) : WORDS;
+  e.currentTarget.classList.toggle("on", shuffleOn);
+  e.currentTarget.title = shuffleOn ? "シャッフル中（押すと元の順に戻る）" : "シャッフル";
+  cardIndex = 0;
+  renderCard();
+});
 
 renderCard();
 

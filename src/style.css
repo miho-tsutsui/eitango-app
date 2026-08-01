@@ -63,6 +63,12 @@ button:focus-visible, select:focus-visible, input:focus-visible {
   font-family: inherit;
 }
 .weak-filter { font-size: 15px; display: flex; align-items: center; gap: 5px; }
+#shuffle-btn {
+  margin-left: auto; min-width: 44px; min-height: 44px; font-size: 18px;
+  border: 1px solid var(--line); border-radius: 10px;
+  background: var(--card); cursor: pointer;
+}
+#shuffle-btn.on { background: var(--accent); border-color: var(--accent); }
 
 /* カード */
 .card {
