@@ -676,6 +676,232 @@ const WORDS = [
       { en: "Dogs perceive the mailman as a daily invader who is heroically repelled every time.", ja: "犬は郵便屋さんを「毎日撃退に成功してる侵略者」として知覚してる。" },
     ],
   },
+  // ============ 日常会話・熟語 (25語) ============
+  {
+    id: "as long as", word: "as long as", ipa: "/əz lɔːŋ əz/", pos: "熟語", cat: "daily",
+    meaning: "〜する限り、〜でさえあれば",
+    examples: [
+      { en: "As long as the tests pass, I don't ask how the code works. Some mysteries deserve respect.", ja: "テストが通ってる限り、コードの仕組みは聞かへん。敬意を払うべき謎もあるんや。" },
+      { en: "You can borrow my charger as long as you return it, unlike the last three people.", ja: "返してくれるんやったら充電器貸すで。前の3人とは違うことを祈るわ。" },
+      { en: "As long as there's free food, our whole team will attend any meeting.", ja: "タダ飯がある限り、うちのチームはどんな会議にも全員出席する。" },
+    ],
+  },
+  {
+    id: "as far as", word: "as far as", ipa: "/əz fɑːr əz/", pos: "熟語", cat: "daily",
+    meaning: "〜の限りでは、〜に関する限り",
+    examples: [
+      { en: "As far as I know, nobody has ever read page two of the terms of service.", ja: "私の知る限り、利用規約の2ページ目を読んだ人類はおらん。" },
+      { en: "As far as the customer is concerned, the app is broken if the button is slightly blue.", ja: "客からしたら、ボタンの青がちょっと違うだけで「アプリが壊れてる」ことになる。" },
+      { en: "As far as my mom is concerned, I am the best engineer in the world.", ja: "母に関する限り、俺は世界一のエンジニアや。" },
+    ],
+  },
+  {
+    id: "come across", word: "come across", ipa: "/kʌm əˈkrɔːs/", pos: "熟語", cat: "daily",
+    meaning: "偶然見つける、出くわす／〜という印象を与える",
+    examples: [
+      { en: "I came across a comment in our code that just says 'sorry'.", ja: "うちのコードで「ごめん」とだけ書かれたコメントに出くわした。" },
+      { en: "She came across an old photo and spent the next three hours in 2009.", ja: "彼女は古い写真を偶然見つけて、そのまま3時間、2009年に住んでた。" },
+      { en: "He comes across as serious, but his ringtone is an anime opening.", ja: "彼は真面目な印象を与えるけど、着信音はアニメのOPや。" },
+    ],
+  },
+  {
+    id: "run into", word: "run into", ipa: "/rʌn ˈɪntuː/", pos: "熟語", cat: "daily",
+    meaning: "ばったり会う／（問題に）ぶち当たる",
+    examples: [
+      { en: "We ran into a problem: the 'quick fix' from 2019 was holding up the entire system.", ja: "問題にぶち当たった。2019年の「応急処置」がシステム全体を支えてたんや。" },
+      { en: "I ran into my boss at the gym, and now we both know we only go in January.", ja: "ジムで上司にばったり会うた。お互い1月しか来おへんことがバレた。" },
+      { en: "You always run into your ex when you look your absolute worst. It's a law of physics.", ja: "元カレ・元カノには人生最悪の見た目のときに限ってばったり会う。物理法則や。" },
+    ],
+  },
+  {
+    id: "put off", word: "put off", ipa: "/pʊt ɔːf/", pos: "熟語", cat: "daily",
+    meaning: "先延ばしにする、延期する",
+    examples: [
+      { en: "We put off updating the server for two years; the server put off working entirely.", ja: "サーバー更新を2年先延ばしにしたら、サーバーは動くこと自体を先延ばしにしよった。" },
+      { en: "I put off replying to the message so long that now I have to pretend I never saw it.", ja: "返信を先延ばしにしすぎて、もう「見てへんかった」ことにするしかない。" },
+      { en: "Don't put off till tomorrow what you can put off till next week.", ja: "明日に延ばせることは、来週に延ばせるんちゃうか。" },
+    ],
+  },
+  {
+    id: "figure out", word: "figure out", ipa: "/ˈfɪɡjər aʊt/", pos: "熟語", cat: "daily",
+    meaning: "理解する、解決策を見つけ出す",
+    examples: [
+      { en: "It took three engineers a full day to figure out the bug was a missing comma.", ja: "エンジニア3人が丸1日かけて突き止めたバグの原因は、カンマ1個の欠落やった。" },
+      { en: "I finally figured out the TV remote, and then my family bought a new TV.", ja: "やっとテレビのリモコンを理解した頃に、家族が新しいテレビを買うてきた。" },
+      { en: "Adulthood is pretending you've figured out what you want to be when you grow up.", ja: "大人とは、「将来何になりたいか、もう分かってる」フリをすることや。" },
+    ],
+  },
+  {
+    id: "catch up", word: "catch up", ipa: "/kætʃ ʌp/", pos: "熟語", cat: "daily",
+    meaning: "追いつく／近況を語り合う",
+    examples: [
+      { en: "I took one day off and spent three days catching up on messages about my day off.", ja: "1日休んだら、その休みに関するメッセージに追いつくのに3日かかった。" },
+      { en: "Let's catch up soon! — a sentence that schedules nothing and promises everything.", ja: "「今度ゆっくり話そうや！」— 何も予定せず全てを約束する魔法の一文。" },
+      { en: "My sleep schedule is trying to catch up with a debt from 2018.", ja: "俺の睡眠スケジュールは2018年からの借金を返済しようとしてる。" },
+    ],
+  },
+  {
+    id: "end up", word: "end up", ipa: "/end ʌp/", pos: "熟語", cat: "daily",
+    meaning: "結局〜になる、最終的に行き着く",
+    examples: [
+      { en: "We planned a five-minute fix and ended up rewriting half the module at midnight.", ja: "5分で直す予定が、結局深夜にモジュール半分を書き直すハメになった。" },
+      { en: "Every group chat about dinner ends up with someone saying 'anything is fine' and rejecting everything.", ja: "晩ご飯のグループチャットは、結局「なんでもええよ」って言いながら全部却下する人で終わる。" },
+      { en: "I went to buy shampoo and ended up with a rice cooker. The sale was that good.", ja: "シャンプー買いに行って、結局炊飯器を買って帰った。それくらいセールが強かった。" },
+    ],
+  },
+  {
+    id: "turn out", word: "turn out", ipa: "/tɜːrn aʊt/", pos: "熟語", cat: "daily",
+    meaning: "結果的に〜やと判明する",
+    examples: [
+      { en: "The 'server issue' turned out to be a cleaning robot unplugging the router every night.", ja: "「サーバー障害」の正体は、毎晩ルーターの電源を抜くお掃除ロボットやと判明した。" },
+      { en: "It turns out the restaurant everyone raves about requires a reservation from the previous year.", ja: "みんなが絶賛するあの店、去年から予約が要ると判明した。" },
+      { en: "My 'allergy to mornings' turned out to be staying up until 3 a.m. Who knew.", ja: "俺の「朝アレルギー」の正体は、深夜3時まで起きてることやと判明した。まさかやで。" },
+    ],
+  },
+  {
+    id: "make sense", word: "make sense", ipa: "/meɪk sens/", pos: "熟語", cat: "daily",
+    meaning: "筋が通る、納得できる",
+    examples: [
+      { en: "The code makes sense only if you read it while listening to the original developer's playlist.", ja: "そのコードは、書いた本人のプレイリストを聴きながら読んで初めて筋が通る。" },
+      { en: "Does it make sense to line up two hours for lunch? Yes, if you post a photo.", ja: "ランチに2時間並ぶのは筋が通ってるか？写真を投稿するなら通ってる。" },
+      { en: "Her explanation made perfect sense until anyone asked a question.", ja: "彼女の説明は完璧に筋が通ってた。誰かが質問するまではな。" },
+    ],
+  },
+  {
+    id: "in the long run", word: "in the long run", ipa: "/ɪn ðə lɔːŋ rʌn/", pos: "熟語", cat: "daily",
+    meaning: "長い目で見れば、最終的には",
+    examples: [
+      { en: "Writing tests feels slow, but in the long run it's cheaper than apologizing to customers.", ja: "テストを書くのは遅く感じるけど、長い目で見れば客に謝り倒すより安上がりや。" },
+      { en: "In the long run, the expensive shoes were cheaper than five pairs of cheap ones.", ja: "長い目で見たら、高い靴のほうが安物5足より安かった。" },
+      { en: "In the long run, we're all just legacy systems with feelings.", ja: "長い目で見れば、俺らはみんな感情を持ったレガシーシステムなんや。" },
+    ],
+  },
+  {
+    id: "on the same page", word: "on the same page", ipa: "/ɑːn ðə seɪm peɪdʒ/", pos: "熟語", cat: "daily",
+    meaning: "認識が一致してる、同じ理解でいる",
+    examples: [
+      { en: "The kickoff confirmed we were all on the same page. The page was blank.", ja: "キックオフで全員の認識が一致してることを確認した。その認識は白紙やった。" },
+      { en: "My wife and I are on the same page about the thermostat: we both think we're right.", ja: "エアコンの設定温度について、嫁と俺の認識は一致してる。「自分が正しい」という認識がな。" },
+      { en: "Before we argue, let's make sure we're on the same page about which argument this is.", ja: "口喧嘩を始める前に、これがどの喧嘩の続きなんかだけ認識合わせしとこか。" },
+    ],
+  },
+  {
+    id: "take for granted", word: "take ~ for granted", ipa: "/teɪk fər ˈɡræntɪd/", pos: "熟語", cat: "daily",
+    meaning: "当たり前やと思う、ありがたみを忘れる",
+    examples: [
+      { en: "We took the Wi-Fi for granted until the outage revealed nobody remembers how offices worked before.", ja: "Wi-Fiを当たり前や思うてたけど、障害が起きて「昔のオフィスってどう機能してたん？」て全員なった。" },
+      { en: "Don't take autosave for granted; a whole generation lost essays learning that lesson.", ja: "自動保存を当たり前と思うなよ。それを学ぶために一世代分のレポートが犠牲になったんや。" },
+      { en: "I took my knees for granted for thirty years. They have since filed a complaint.", ja: "30年間、膝を当たり前やと思って生きてきた。先日、膝から苦情が入った。" },
+    ],
+  },
+  {
+    id: "procrastinate", word: "procrastinate", ipa: "/proʊˈkræstɪneɪt/", pos: "動詞", cat: "daily",
+    meaning: "やるべきことを後回しにする",
+    examples: [
+      { en: "I procrastinated on the report by reorganizing my desktop icons into color-coded folders.", ja: "レポートを後回しにして、デスクトップのアイコンを色別フォルダに整理してた。" },
+      { en: "She procrastinates so professionally that she cleans the whole house before every deadline.", ja: "彼女の現実逃避はプロ級で、締切前には必ず家中がピカピカになる。" },
+      { en: "I was going to stop procrastinating today, but I'll start tomorrow.", ja: "今日から後回しグセをやめようと思ってたけど、それは明日から始めるわ。" },
+    ],
+  },
+  {
+    id: "hilarious", word: "hilarious", ipa: "/hɪˈleriəs/", pos: "形容詞", cat: "daily",
+    meaning: "めっちゃおもろい、爆笑もんの",
+    examples: [
+      { en: "The error message was hilarious: 'Something went wrong. We are as confused as you are.'", ja: "エラーメッセージがおもろすぎた。「何かがおかしいです。我々もあなたと同じくらい混乱しています」て。" },
+      { en: "He thinks his dad jokes are hilarious; his daughter's eye-rolls say otherwise.", ja: "彼は自分の親父ギャグを爆笑もんやと思ってる。娘の白目がすべてを物語ってるけどな。" },
+      { en: "It's hilarious how the printer knows exactly when you're in a hurry.", ja: "プリンターがこっちの急いでるタイミングを完璧に把握してるの、もはやおもろいわ。" },
+    ],
+  },
+  {
+    id: "awkward", word: "awkward", ipa: "/ˈɔːkwərd/", pos: "形容詞", cat: "daily",
+    meaning: "気まずい、ぎこちない",
+    examples: [
+      { en: "The awkward silence after 'any questions?' in an online meeting can last a lifetime.", ja: "オンライン会議の「質問ある人？」の後の気まずい沈黙、あれ体感で一生や。" },
+      { en: "We both went in for a handshake, switched to a bow, and ended in an awkward wave.", ja: "お互い握手にいって、お辞儀に切り替えて、最終的に気まずい手の振り合いで終わった。" },
+      { en: "It's awkward when you wave back at someone who was waving at the person behind you.", ja: "自分に手を振ってると思って振り返したら、後ろの人宛てやったときの気まずさよ。" },
+    ],
+  },
+  {
+    id: "overwhelmed", word: "overwhelmed", ipa: "/ˌoʊvərˈwelmd/", pos: "形容詞", cat: "daily",
+    meaning: "いっぱいいっぱいの、圧倒されてる",
+    examples: [
+      { en: "New hires get overwhelmed by our onboarding: 47 tools, 12 passwords, one broken wiki.", ja: "新人はうちのオンボーディングに圧倒される。ツール47個、パスワード12個、壊れたWiki1個。" },
+      { en: "I'm overwhelmed by streaming services: 40,000 shows and nothing to watch.", ja: "サブスクに圧倒されてる。4万本もあるのに観るもんがない。" },
+      { en: "The first day at the gym, I was overwhelmed by machines that all look like medieval traps.", ja: "ジム初日、中世の罠にしか見えんマシン群に圧倒された。" },
+    ],
+  },
+  {
+    id: "binge-watch", word: "binge-watch", ipa: "/bɪndʒ wɑːtʃ/", pos: "動詞", cat: "daily",
+    meaning: "一気見する、イッキ観する",
+    examples: [
+      { en: "I said 'one episode', and then the sun came up.", ja: "「1話だけ」って言うたのに、気づいたら朝日が昇ってた。" },
+      { en: "We binge-watched the whole series to 'have context' for the five-minute finale everyone was discussing.", ja: "みんなが話題にしてる5分のラストシーンを理解するために、シリーズ全話を一気見した。" },
+      { en: "My plan to sleep early was defeated by the phrase 'next episode in 5 seconds'.", ja: "早寝計画は「5秒後に次のエピソード」という文字列に敗北した。" },
+    ],
+  },
+  {
+    id: "sort out", word: "sort out", ipa: "/sɔːrt aʊt/", pos: "熟語", cat: "daily",
+    meaning: "整理する、問題を解決する",
+    examples: [
+      { en: "Before we add features, let's sort out why the login page catches fire on Tuesdays.", ja: "新機能の前に、なんでログインページが毎週火曜に燃えるんかを解決しよか。" },
+      { en: "I need a weekend to sort out my life, and another weekend to recover from that.", ja: "人生を整理する週末と、その疲れから回復する週末が要る。" },
+      { en: "The two departments finally sorted out their differences over one legendary karaoke night.", ja: "その2つの部署は、伝説のカラオケの一夜で長年の対立を解消した。" },
+    ],
+  },
+  {
+    id: "show up", word: "show up", ipa: "/ʃoʊ ʌp/", pos: "熟語", cat: "daily",
+    meaning: "現れる、姿を見せる",
+    examples: [
+      { en: "The bug only shows up in production, never in front of the person who can fix it.", ja: "そのバグは本番でしか現れへん。直せる人の前では絶対に姿を見せへん。" },
+      { en: "Half of success is just showing up; the other half is showing up on time.", ja: "成功の半分は「顔を出すこと」。残り半分は「時間通りに顔を出すこと」や。" },
+      { en: "My motivation shows up right after the deadline passes.", ja: "俺のやる気は、締切が過ぎた直後に現れる。" },
+    ],
+  },
+  {
+    id: "mess up", word: "mess up", ipa: "/mes ʌp/", pos: "熟語", cat: "daily",
+    meaning: "やらかす、しくじる",
+    examples: [
+      { en: "I messed up the database migration, which is why we now have a folder called 'DO NOT TOUCH'.", ja: "DB移行をやらかした結果、「絶対触るな」フォルダが誕生した。" },
+      { en: "Everyone messes up; professionals just have better rollback plans.", ja: "誰でもやらかす。プロは切り戻し手順がうまいだけや。" },
+      { en: "I messed up and called my teacher 'mom'. Twenty years later, I still think about it.", ja: "先生を「お母さん」と呼んでもうた。20年経った今でも布団の中で思い出す。" },
+    ],
+  },
+  {
+    id: "give it a shot", word: "give it a shot", ipa: "/ɡɪv ɪt ə ʃɑːt/", pos: "熟語", cat: "daily",
+    meaning: "試しにやってみる、いっちょやったろか",
+    examples: [
+      { en: "Never used this framework before, but I'll give it a shot. What's the worst that could happen?", ja: "このフレームワーク使ったことないけど、いっちょやったるか。最悪でも何が起きるっちゅうねん。" },
+      { en: "Karaoke in English? Fine, I'll give it a shot, but I choose the song.", ja: "英語でカラオケ？ええよ、やったるわ。ただし選曲権はこっちや。" },
+      { en: "I gave online dating a shot; my honest bio 'I nap competitively' got three likes.", ja: "マッチングアプリを試してみた。正直に「昼寝がガチ」と書いたら、いいねが3つ来た。" },
+    ],
+  },
+  {
+    id: "behind schedule", word: "behind schedule", ipa: "/bɪˈhaɪnd ˈskedʒuːl/", pos: "熟語", cat: "daily",
+    meaning: "予定より遅れてる",
+    examples: [
+      { en: "The project is two weeks behind schedule, which is actually a record for us.", ja: "プロジェクトは2週間の遅れ。うちのチームとしては新記録の早さや。" },
+      { en: "My life plan is roughly ten years behind schedule, but the roadmap is solid.", ja: "人生計画はだいたい10年遅れてるけど、ロードマップはしっかりしてるから。" },
+      { en: "The train being thirty seconds behind schedule made national news. Only in Japan.", ja: "電車が30秒遅れて全国ニュースになる。日本だけやろ、これ。" },
+    ],
+  },
+  {
+    id: "call it a day", word: "call it a day", ipa: "/kɔːl ɪt ə deɪ/", pos: "熟語", cat: "daily",
+    meaning: "今日はここまでにする、切り上げる",
+    examples: [
+      { en: "The build passed on the first try, so we decided to call it a day before fate noticed.", ja: "ビルドが一発で通ったから、運命に気づかれる前に今日は終わりにした。" },
+      { en: "After assembling the furniture with three screws left over, we called it a day.", ja: "ネジが3本余った状態で家具を組み終えて、今日はここまでとした。" },
+      { en: "My brain calls it a day around 3 p.m.; the rest is autopilot.", ja: "俺の脳は毎日15時ごろに営業終了する。それ以降は自動運転や。" },
+    ],
+  },
+  {
+    id: "hang in there", word: "hang in there", ipa: "/hæŋ ɪn ðer/", pos: "熟語", cat: "daily",
+    meaning: "踏ん張る、くじけんと頑張る",
+    examples: [
+      { en: "The server is hanging in there with 99% memory usage, like a true professional.", ja: "サーバーはメモリ使用率99%で踏ん張ってる。真のプロや。" },
+      { en: "Hang in there — the weekend is only five business days away.", ja: "踏ん張れ。週末まであと、たったの5営業日や。" },
+      { en: "To everyone studying English: hang in there, the words eventually stick.", ja: "英語を勉強してるみんな、くじけんと続けてな。単語はいつか頭に定着するから。" },
+    ],
+  },
 ];
 
 if (typeof module !== "undefined") module.exports = { WORDS };
