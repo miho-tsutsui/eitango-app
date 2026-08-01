@@ -97,6 +97,15 @@ button:focus-visible, select:focus-visible, input:focus-visible {
 .speak-btn:disabled { opacity: .3; }
 .empty { text-align: center; color: var(--muted); padding: 36px 0; }
 
+/* スワイプ/ボタンでのカード切替アニメーション */
+@keyframes slide-in-next { from { transform: translateX(28px); opacity: .3; } to { transform: none; opacity: 1; } }
+@keyframes slide-in-prev { from { transform: translateX(-28px); opacity: .3; } to { transform: none; opacity: 1; } }
+.card.slide-next { animation: slide-in-next .18s ease-out; }
+.card.slide-prev { animation: slide-in-prev .18s ease-out; }
+@media (prefers-reduced-motion: reduce) {
+  .card.slide-next, .card.slide-prev { animation: none; }
+}
+
 /* カード移動 */
 .card-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 14px; }
 .card-nav button {

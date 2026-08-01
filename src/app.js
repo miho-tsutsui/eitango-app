@@ -111,8 +111,43 @@ function renderCard() {
   bindSpeakButtons(cardEl);
 }
 
-document.getElementById("prev-btn").addEventListener("click", () => { cardIndex--; renderCard(); });
-document.getElementById("next-btn").addEventListener("click", () => { cardIndex++; renderCard(); });
+// dir: 1=次へ, -1=前へ。スライドアニメーション付きで移動する
+function slideCard(dir) {
+  cardIndex += dir;
+  renderCard();
+  const el = document.getElementById("word-card");
+  el.classList.remove("slide-next", "slide-prev");
+  void el.offsetWidth; // アニメーションを再発火させるためのreflow
+  el.classList.add(dir > 0 ? "slide-next" : "slide-prev");
+}
+
+document.getElementById("prev-btn").addEventListener("click", () => slideCard(-1));
+document.getElementById("next-btn").addEventListener("click", () => slideCard(1));
+
+// カードを横スワイプで前後移動（縦スクロールと区別するため横成分が明確な時だけ）
+(() => {
+  const cardEl = document.getElementById("word-card");
+  let sx = 0, sy = 0;
+  cardEl.addEventListener("touchstart", (e) => {
+    sx = e.touches[0].clientX;
+    sy = e.touches[0].clientY;
+  }, { passive: true });
+  cardEl.addEventListener("touchend", (e) => {
+    const dx = e.changedTouches[0].clientX - sx;
+    const dy = e.changedTouches[0].clientY - sy;
+    if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+      slideCard(dx < 0 ? 1 : -1);
+    }
+  }, { passive: true });
+})();
+
+// PCでは矢印キーでも移動できる
+document.addEventListener("keydown", (e) => {
+  if (document.getElementById("view-cards").hidden) return;
+  if (e.target.tagName === "SELECT" || e.target.tagName === "INPUT") return;
+  if (e.key === "ArrowRight") slideCard(1);
+  if (e.key === "ArrowLeft") slideCard(-1);
+});
 document.getElementById("filter-cat").addEventListener("change", (e) => { filterCat = e.target.value; cardIndex = 0; renderCard(); });
 document.getElementById("filter-weak").addEventListener("change", (e) => { weakOnly = e.target.checked; cardIndex = 0; renderCard(); });
 
