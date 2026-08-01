@@ -1,0 +1,5 @@
+:root { --bg:#faf7f2; --fg:#1e1c18; --accent:#d95f2b; --card:#fff; }
+@media (prefers-color-scheme: dark) { :root { --bg:#17161a; --fg:#efece6; --card:#232127; } }
+:root[data-theme="dark"] { --bg:#17161a; --fg:#efece6; --card:#232127; }
+:root[data-theme="light"] { --bg:#faf7f2; --fg:#1e1c18; --card:#fff; }
+body { background:var(--bg); color:var(--fg); }
