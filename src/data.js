@@ -3,6 +3,7 @@ const WORDS = [
   {
     id: "deprecate", word: "deprecate", ipa: "/ˈdeprəkeɪt/", pos: "動詞", cat: "it",
     meaning: "非推奨にする、「もう使わんといて」って宣言する",
+    note: "obsolete との違い: deprecated は『非推奨やけどまだ動く』（移行期間中）。obsolete は『もう時代遅れで使われへん』（終わってる）。deprecated → obsolete の順に進んでいくイメージや。",
     examples: [
       { en: "This API was deprecated three years ago, but our whole business still depends on it.", ja: "このAPI、3年前に非推奨になったのに、うちのビジネス全部がまだ依存してるんよな。" },
       { en: "My boss deprecated Friday meetings, and morale instantly doubled.", ja: "上司が金曜会議を廃止宣言したら、士気が一瞬で倍になった。" },
@@ -21,6 +22,7 @@ const WORDS = [
   {
     id: "redundant", word: "redundant", ipa: "/rɪˈdʌndənt/", pos: "形容詞", cat: "it",
     meaning: "冗長な、余分な（ITでは「予備がある」という良い意味にも）",
+    note: "verbose と混同注意。redundant は『同じもんがダブってて余分』。verbose は『言葉数が多すぎ』。ITでは redundant が『予備系がある＝ええこと』に化けるのが面白いとこ。イギリス英語やと be made redundant で『解雇される』の意味もある。",
     examples: [
       { en: "We keep redundant backups because trusting a single hard drive is like trusting a single umbrella in a typhoon.", ja: "バックアップは冗長化しとく。ハードディスク1台を信じるのは、台風に傘1本で挑むようなもんやから。" },
       { en: "His speech was so redundant that he said the same thing three times, three times.", ja: "彼のスピーチは冗長すぎて、同じことを3回、3回言うてた。" },
@@ -48,6 +50,7 @@ const WORDS = [
   {
     id: "authenticate", word: "authenticate", ipa: "/ɔːˈθentɪkeɪt/", pos: "動詞", cat: "it",
     meaning: "認証する、本人かどうか確かめる",
+    note: "authorize（認可する）と混同注意（IT頻出）。authenticate＝認証は『あなたが本人か』の確認。authorize＝認可は『あなたにその権限があるか』の確認。ログインが認証、管理者ページに入れるかが認可や。",
     examples: [
       { en: "The app asked me to authenticate with my face, but it rejected me before my morning coffee.", ja: "アプリに顔認証求められたけど、朝のコーヒー前の顔は本人と認められへんかった。" },
       { en: "You need to authenticate twice to see your own money, but scammers only need one phone call.", ja: "自分の金を見るのに2段階認証が要るのに、詐欺師は電話1本でええんかい。" },
@@ -75,6 +78,7 @@ const WORDS = [
   {
     id: "concurrency", word: "concurrency", ipa: "/kənˈkʌrənsi/", pos: "名詞", cat: "it",
     meaning: "並行処理、同時にいくつも処理すること",
+    note: "simultaneous との違い: concurrent（並行）は『期間が重なって進む』でCPUが高速に切り替えてるだけでもOK。simultaneous（同時）は『まったく同じ瞬間』。ITの並行処理はだいたい前者や。",
     examples: [
       { en: "Concurrency bugs are fun: the code works every time except when it matters.", ja: "並行処理のバグは最高や。大事なとき以外は毎回ちゃんと動くねん。" },
       { en: "Cooking three dishes at once is concurrency. Burning all three is also concurrency.", ja: "3品同時に料理するのは並行処理。3品同時に焦がすのも並行処理。" },
@@ -93,6 +97,7 @@ const WORDS = [
   {
     id: "mitigate", word: "mitigate", ipa: "/ˈmɪtɪɡeɪt/", pos: "動詞", cat: "it",
     meaning: "軽減する、被害をマシにする",
+    note: "alleviate と混同注意。mitigate は『リスク・被害・影響』を対策で抑える（防災・IT障害系）。alleviate は『痛み・苦しみ』を和らげる（医療・感情系）。リスクの mitigate、苦しみの alleviate や。",
     examples: [
       { en: "We can't prevent all outages, but we can mitigate the damage with good backups.", ja: "障害はゼロにはできんけど、ちゃんとしたバックアップで被害は軽減できる。" },
       { en: "To mitigate Monday, I schedule nothing before 10 a.m.", ja: "月曜のダメージを軽減するため、午前10時までは何も予定を入れへん。" },
@@ -102,6 +107,7 @@ const WORDS = [
   {
     id: "legacy", word: "legacy", ipa: "/ˈleɡəsi/", pos: "名詞", cat: "it",
     meaning: "遺産。ITでは「誰も触りたがらん古いシステム」のこと",
+    note: "日本語の『レガシー（古いシステム）』は悪口寄りやけど、英語の legacy は本来『遺産・功績』でポジティブにも使う（leave a great legacy＝偉大な功績を残す）。文脈で顔が変わる単語や。",
     examples: [
       { en: "Our legacy system is older than the intern who has to maintain it.", ja: "うちのレガシーシステム、メンテ担当のインターンの子より年上やねん。" },
       { en: "Nobody knows how the legacy code works. The person who wrote it retired and moved to Hawaii.", ja: "そのレガシーコードの仕組みは誰も知らん。書いた人は退職してハワイにおる。" },
@@ -192,6 +198,7 @@ const WORDS = [
   {
     id: "verbose", word: "verbose", ipa: "/vərˈboʊs/", pos: "形容詞", cat: "it",
     meaning: "冗長な、言葉数が多すぎる（ログの「詳細モード」もこれ）",
+    note: "redundant と混同注意。verbose は『words が多い』＝長ったらしい。redundant は『同じ内容が重複してる』。800語のメールは verbose、同じ会議が2回あるのは redundant や。",
     examples: [
       { en: "I enabled verbose logging and the log file is now larger than the application.", ja: "詳細ログを有効にしたら、ログファイルがアプリ本体よりデカくなった。" },
       { en: "His verbose email said in 800 words what 'yes' would have covered.", ja: "彼の冗長なメールは、「はい」の一言で済む内容を800語で説明してた。" },
@@ -201,6 +208,7 @@ const WORDS = [
   {
     id: "ambiguous", word: "ambiguous", ipa: "/æmˈbɪɡjuəs/", pos: "形容詞", cat: "it",
     meaning: "曖昧な、どっちとも取れる",
+    note: "vague と混同注意。ambiguous は『解釈が2通り以上できる』曖昧さ（仕様書がこれやと事故る）。vague は『具体性がなくてぼんやり』。『あとで話そう』は vague、『先生と親を respect してる（どっちを？）』は ambiguous や。",
     examples: [
       { en: "The spec was ambiguous, so we built the wrong feature with great confidence.", ja: "仕様書が曖昧やったから、間違った機能を自信満々で作り上げた。" },
       { en: "'Let's talk later' is the most ambiguous phrase in any office.", ja: "「あとで話そう」はオフィスで最も曖昧なフレーズや。" },
@@ -246,6 +254,7 @@ const WORDS = [
   {
     id: "validate", word: "validate", ipa: "/ˈvælɪdeɪt/", pos: "動詞", cat: "it",
     meaning: "検証する、正しいかチェックする",
+    note: "verify と混同注意（IT頻出）。validate は『形式・ルールに合ってるか』のチェック（メールの形式か、必須項目が埋まってるか）。verify は『事実として正しいか』の確認（そのメアドが実在するか）。入力チェックは validate や。",
     examples: [
       { en: "Always validate user input, because someone will absolutely type their name as an emoji.", ja: "入力チェックは絶対やろう。名前欄に絵文字入れてくる人は必ずおるから。" },
       { en: "The form validated my email but happily accepted my birth year as 3024.", ja: "そのフォーム、メールは検証したのに、生まれ年3024年はニコニコ受け付けよった。" },
@@ -300,6 +309,7 @@ const WORDS = [
   {
     id: "deteriorate", word: "deteriorate", ipa: "/dɪˈtɪriəreɪt/", pos: "動詞", cat: "it",
     meaning: "劣化する、どんどん悪くなる",
+    note: "diminish との違い: deteriorate は『質・状態』が悪化する。diminish は『量・程度』が減る。関係が deteriorate（悪化）、情熱が diminish（減退）や。",
     examples: [
       { en: "Server performance deteriorated slowly, so nobody noticed until it took a minute to load the login page.", ja: "サーバー性能がじわじわ劣化して、ログイン画面に1分かかるまで誰も気づかんかった。" },
       { en: "The meeting deteriorated from 'quarterly strategy' into an argument about the office thermostat.", ja: "会議は「四半期戦略」からオフィスのエアコン設定温度をめぐる口論に劣化した。" },
@@ -309,6 +319,7 @@ const WORDS = [
   {
     id: "obsolete", word: "obsolete", ipa: "/ˌɑːbsəˈliːt/", pos: "形容詞", cat: "it",
     meaning: "時代遅れの、もう使われへんくなった",
+    note: "deprecate との違い: obsolete は『完全に廃れた』最終形態。deprecated は『非推奨（まだ使えるけどやめとき）』の段階や。",
     examples: [
       { en: "My phone became obsolete the moment I finished paying for it.", ja: "分割払いが終わった瞬間、スマホが時代遅れになった。" },
       { en: "Fax machines are obsolete everywhere, except in every Japanese office.", ja: "ファックスは世界中で時代遅れや。日本のオフィス以外ではな。" },
@@ -319,6 +330,7 @@ const WORDS = [
   {
     id: "alleviate", word: "alleviate", ipa: "/əˈliːvieɪt/", pos: "動詞", cat: "exam",
     meaning: "和らげる、（痛み・問題を）軽くする",
+    note: "mitigate と混同注意。alleviate は『痛み・ストレス・貧困』みたいな苦しみを和らげる。mitigate は『リスク・被害』を対策で軽くする。頭痛薬は alleviate、防波堤は mitigate や。",
     examples: [
       { en: "The new cache alleviated the server load, and the ops team finally slept.", ja: "新しいキャッシュがサーバー負荷を和らげて、運用チームはやっと眠れた。" },
       { en: "Nothing alleviates Monday stress like realizing it's actually Sunday.", ja: "「今日ほんまは日曜やん」って気づく瞬間ほど月曜のストレスを和らげるもんはない。" },
@@ -346,6 +358,7 @@ const WORDS = [
   {
     id: "deliberate", word: "deliberate", ipa: "/dɪˈlɪbərət/", pos: "形容詞", cat: "exam",
     meaning: "意図的な、わざとの／慎重な",
+    note: "2つの顔に注意: 形容詞『意図的な・慎重な』（発音: ディリバレット）と、動詞『じっくり検討する』（発音: ディリバレイト）で読み方が変わる。わざとの deliberate mistake、陪審員が deliberate（評議する）。",
     examples: [
       { en: "The slow rollout was deliberate: we wanted to find bugs before all users did.", ja: "リリースをゆっくり進めたのは意図的や。全ユーザーより先にバグを見つけたかったんでな。" },
       { en: "His typo was deliberate; 'ASAP' became 'ASAP (after my vacation)'.", ja: "彼の誤字はわざとや。「大至急」が「大至急（休暇明けに）」になってた。" },
@@ -355,6 +368,7 @@ const WORDS = [
   {
     id: "subtle", word: "subtle", ipa: "/ˈsʌtl/", pos: "形容詞", cat: "exam",
     meaning: "微妙な、かすかな、それとない",
+    note: "発音注意: subtle の b は読まへん（サトル）。日本語の『微妙（ビミョー＝イマイチ）』とは違って、『気づきにくいほど繊細』という意味で、褒め言葉にもなる（subtle flavor＝繊細な味わい）。",
     examples: [
       { en: "The bug was subtle: everything worked unless the user's name contained an apostrophe.", ja: "そのバグは微妙やった。名前にアポストロフィが入ってる人以外は全部動くねん。" },
       { en: "My hint was subtle: I sent him the watch's product page, price, and my wrist size.", ja: "私のヒントはさりげなかった。腕時計の商品ページと値段と手首のサイズを送っただけ。" },
@@ -373,6 +387,7 @@ const WORDS = [
   {
     id: "plausible", word: "plausible", ipa: "/ˈplɔːzəbl/", pos: "形容詞", cat: "exam",
     meaning: "もっともらしい、ありえそうな",
+    note: "feasible と混同注意。plausible は『ほんまっぽいか』（説明・言い訳に真実味があるか）。feasible は『やれるか』（技術・予算・時間的に実行可能か）。言い訳は plausible、計画は feasible や。",
     examples: [
       { en: "The AI gave a plausible answer that was completely wrong, delivered with full confidence.", ja: "AIはもっともらしい答えを完全に間違えたまま、自信満々で出してきた。" },
       { en: "'The train was delayed' is plausible; 'a hawk stole my badge' needs evidence.", ja: "「電車遅延」はありえそうやけど、「タカに社員証を盗まれた」は証拠が要るで。" },
@@ -382,6 +397,7 @@ const WORDS = [
   {
     id: "feasible", word: "feasible", ipa: "/ˈfiːzəbl/", pos: "形容詞", cat: "exam",
     meaning: "実現可能な、やろうと思えばやれる",
+    note: "plausible と混同注意。feasible は『実行できるか』の話（feasibility study＝実現可能性調査）。plausible は『信じられそうか』の話。やれそうなら feasible、ほんまっぽいなら plausible。",
     examples: [
       { en: "The plan is technically feasible, which is engineer-speak for 'painful but possible'.", ja: "その計画は「技術的には実現可能」。エンジニア語で「つらいけど、できなくはない」の意味や。" },
       { en: "Is it feasible to finish by Friday? Yes, if Friday means next month's Friday.", ja: "金曜までに終わるかって？可能ですよ、その金曜が来月の金曜を指すなら。" },
@@ -436,6 +452,7 @@ const WORDS = [
   {
     id: "undermine", word: "undermine", ipa: "/ˌʌndərˈmaɪn/", pos: "動詞", cat: "exam",
     meaning: "こっそり弱らせる、土台からじわじわ崩す",
+    note: "hinder との違い: undermine は under（下）＋ mine（掘る）＝内側からじわじわ崩す。自信・信頼・権威みたいな『見えんもん』を崩すときはこっち。hinder は正面から進行を妨げる方や。",
     examples: [
       { en: "Skipping code reviews slowly undermines the whole project's quality.", ja: "コードレビューをサボると、プロジェクト全体の品質がじわじわ蝕まれていく。" },
       { en: "Nothing undermines a diet like a coworker who brings donuts 'just because'.", ja: "「なんとなく」でドーナツ持ってくる同僚ほどダイエットを崩壊させるもんはない。" },
@@ -445,6 +462,7 @@ const WORDS = [
   {
     id: "hinder", word: "hinder", ipa: "/ˈhɪndər/", pos: "動詞", cat: "exam",
     meaning: "妨げる、邪魔する",
+    note: "undermine との違い: hinder は進行を『直接邪魔して遅らせる』（渋滞・騒音・遅いビルド）。undermine は『土台からこっそり弱らせる』。反対語は facilitate（促進する）で、セットで覚えるとお得や。",
     examples: [
       { en: "Slow build times hinder development more than any difficult bug.", ja: "ビルドの遅さは、どんな難しいバグよりも開発を妨げる。" },
       { en: "The cat on my keyboard actively hinders my remote work.", ja: "キーボードの上の猫が、リモートワークを積極的に妨害してくる。" },
@@ -454,6 +472,7 @@ const WORDS = [
   {
     id: "facilitate", word: "facilitate", ipa: "/fəˈsɪlɪteɪt/", pos: "動詞", cat: "exam",
     meaning: "促進する、スムーズに進むよう手助けする",
+    note: "hinder（妨げる）の反対語。『〜しやすくする・円滑にする』で、make easier のかしこまり版。会議の『ファシリテーター』はこの単語から来てるんや。",
     examples: [
       { en: "The new chat tool was supposed to facilitate communication; now we have 47 unread channels.", ja: "新しいチャットツールはコミュニケーション促進のはずやった。今、未読チャンネルが47個ある。" },
       { en: "A good moderator facilitates the meeting; a great one ends it early.", ja: "ええ司会は会議を円滑に進める。最高の司会は会議を早く終わらせる。" },
@@ -472,6 +491,7 @@ const WORDS = [
   {
     id: "adequate", word: "adequate", ipa: "/ˈædɪkwət/", pos: "形容詞", cat: "exam",
     meaning: "十分な、まあ足りてる（ギリギリ感あり）",
+    note: "enough / sufficient との温度差に注意。adequate は『必要最低限は満たしてる』で、褒め言葉としては最弱クラス。『adequate なプレゼンやったね』は実質ダメ出しや。",
     examples: [
       { en: "The server has adequate memory, meaning it crashes only during important demos.", ja: "サーバーのメモリは「十分」や。つまり、大事なデモ中にしか落ちへん。" },
       { en: "'Adequate' is the worst compliment: 'How was my presentation?' 'It was adequate.'", ja: "「十分やったよ」は最悪の褒め言葉や。「プレゼンどうやった？」「まあ、十分ちゃう」て。" },
@@ -490,6 +510,7 @@ const WORDS = [
   {
     id: "notorious", word: "notorious", ipa: "/noʊˈtɔːriəs/", pos: "形容詞", cat: "exam",
     meaning: "悪名高い、悪い意味で有名な",
+    note: "famous と混同注意。両方『有名』やけど、notorious は『悪いことで有名』限定。良い意味のつもりで使うと事故る。famous のダークサイド版と覚えてな。",
     examples: [
       { en: "That module is notorious: every engineer who touched it has a story and a scar.", ja: "あのモジュールは悪名高い。触ったエンジニア全員に、語り草と傷跡がある。" },
       { en: "The station's west exit is notorious for making everyone late to their first date.", ja: "あの駅の西口は、初デートの待ち合わせを全滅させることで悪名高い。" },
@@ -517,6 +538,7 @@ const WORDS = [
   {
     id: "diminish", word: "diminish", ipa: "/dɪˈmɪnɪʃ/", pos: "動詞", cat: "exam",
     meaning: "減る、少しずつ小さくなる",
+    note: "deteriorate との違い: diminish は『量・程度・勢い』が減る（数字が下がるイメージ）。deteriorate は『質・状態』が悪くなる。お菓子の量は diminish、会議の空気は deteriorate や。",
     examples: [
       { en: "My enthusiasm for the project diminished with every 'small additional requirement'.", ja: "「ちょっとした追加要件」のたびに、プロジェクトへの情熱が減っていった。" },
       { en: "The snacks at the meeting diminished at a rate science cannot explain.", ja: "会議のお菓子は、科学では説明できへん速度で減っていった。" },
@@ -544,6 +566,7 @@ const WORDS = [
   {
     id: "conceive", word: "conceive", ipa: "/kənˈsiːv/", pos: "動詞", cat: "exam",
     meaning: "思いつく、心に思い描く",
+    note: "perceive と綴り・音の混同注意。conceive は con（心の中に）＋ ceive（受け取る）＝『思いつく・構想する』。perceive は per（通して）＋ ceive ＝『知覚する』。receive・deceive も同じ ceive ファミリーや。",
     examples: [
       { en: "The feature was conceived at 3 a.m. and it shows.", ja: "その機能は深夜3時に思いつかれた。そして、それが如実に表れてる。" },
       { en: "I cannot conceive of a world where the last slice of pizza goes unclaimed.", ja: "ピザの最後の一切れが誰にも取られへん世界なんて、想像もでけへん。" },
@@ -589,6 +612,7 @@ const WORDS = [
   {
     id: "simultaneous", word: "simultaneous", ipa: "/ˌsaɪmlˈteɪniəs/", pos: "形容詞", cat: "exam",
     meaning: "同時の、いっぺんに起こる",
+    note: "concurrent と混同注意。simultaneous は『まったく同じ瞬間』（同時通訳＝simultaneous interpretation）。concurrent は『期間がかぶって並行』。ピッタリ同時なら simultaneous や。",
     examples: [
       { en: "Simultaneous edits to the same file: the origin story of every merge conflict.", ja: "同じファイルへの同時編集。それが全マージコンフリクトの始まりの物語や。" },
       { en: "The simultaneous arrival of two pizzas and zero guests was my finest planning error.", ja: "ピザ2枚が同時に届いて客はゼロ。俺の人生最高の計画ミスやった。" },
@@ -598,6 +622,7 @@ const WORDS = [
   {
     id: "skeptical", word: "skeptical", ipa: "/ˈskeptɪkl/", pos: "形容詞", cat: "exam",
     meaning: "懐疑的な、ほんまかいなと疑ってる",
+    note: "suspicious との違い: skeptical は『証拠あるん？』と根拠を求める健全な疑い（科学者の姿勢）。suspicious は『こいつ怪しい』という不信感。疑い方の品が違うんや。",
     examples: [
       { en: "Be skeptical of any estimate that ends in 'it should be easy'.", ja: "「簡単なはずです」で終わる見積もりには懐疑的になった方がええ。" },
       { en: "I'm skeptical of restaurants with photos of every dish and 40 pages of menu.", ja: "全料理に写真付きでメニューが40ページある店は、ちょっと疑ってまう。" },
@@ -607,6 +632,7 @@ const WORDS = [
   {
     id: "vague", word: "vague", ipa: "/veɪɡ/", pos: "形容詞", cat: "exam",
     meaning: "ぼんやりした、はっきりせえへん",
+    note: "ambiguous と混同注意。vague は『情報が足りんくてぼんやり』（そもそもはっきり言うてない）。ambiguous は『文ははっきりしてるのに複数の意味に取れる』。ぼやけ写真が vague、だまし絵が ambiguous のイメージや。",
     examples: [
       { en: "The bug report was vague: 'it doesn't work sometimes, in some places, for some people.'", ja: "バグ報告が曖昧すぎる。「たまに、どこかで、誰かにとって動かへん」て。" },
       { en: "His vague answer 'we'll see' has a 100% historical conversion rate to 'no'.", ja: "彼の曖昧な「考えとくわ」は、歴史上100%の確率で「ノー」に変換されてきた。" },
@@ -625,6 +651,7 @@ const WORDS = [
   {
     id: "imply", word: "imply", ipa: "/ɪmˈplaɪ/", pos: "動詞", cat: "exam",
     meaning: "ほのめかす、暗に意味する",
+    note: "infer と混同注意（試験頻出）。imply は話し手が『ほのめかす』（発信側）。infer は聞き手が『推測して読み取る』（受信側）。上司が imply して、部下が infer する。方向が真逆や。",
     examples: [
       { en: "'Works on my machine' implies the problem is now officially yours.", ja: "「俺の環境では動くけど」は、問題が正式にあなたのもんになったことを暗に意味する。" },
       { en: "Her 'do whatever you want' implied that I should absolutely not do whatever I want.", ja: "彼女の「好きにしたら」は、絶対に好きにしたらアカンことをほのめかしてた。" },
@@ -634,6 +661,7 @@ const WORDS = [
   {
     id: "speculate", word: "speculate", ipa: "/ˈspekjəleɪt/", pos: "動詞", cat: "exam",
     meaning: "推測する、憶測でものを言う",
+    note: "guess との違い: speculate は『根拠が薄いまま、あれこれ理屈をこねて推測する』ちょいかしこまった単語。金融では『投機する』の意味にもなる（speculator＝投機家）。",
     examples: [
       { en: "Without logs, we can only speculate why the server restarted itself at 4 a.m.", ja: "ログがなかったら、サーバーが午前4時に勝手に再起動した理由は憶測するしかない。" },
       { en: "The whole office speculated about the mystery meeting; it was about the fridge-cleaning schedule.", ja: "オフィス全体が謎の会議について憶測してた。冷蔵庫掃除の当番決めやった。" },
@@ -670,6 +698,7 @@ const WORDS = [
   {
     id: "perceive", word: "perceive", ipa: "/pərˈsiːv/", pos: "動詞", cat: "exam",
     meaning: "知覚する、〜やと受け取る",
+    note: "conceive と綴り・音の混同注意。perceive は外の情報を『感じ取る・〜やと受け取る』（入ってくる方向）。conceive は頭の中で『思い描く・思いつく』（生み出す方向）。",
     examples: [
       { en: "Users perceive a fast loading screen as trustworthy, even if the app is held together with tape.", ja: "読み込みが速いだけで、ユーザーはそのアプリを信頼できると知覚する。中身がテープで補強されててもな。" },
       { en: "I perceive 'five-minute favor' as a trap, based on extensive field experience.", ja: "豊富な実戦経験に基づき、「5分だけお願い」は罠やと認識してる。" },
@@ -700,6 +729,7 @@ const WORDS = [
   {
     id: "come across", word: "come across", ipa: "/kʌm əˈkrɔːs/", pos: "熟語", cat: "daily",
     meaning: "偶然見つける、出くわす／〜という印象を与える",
+    note: "run into と混同注意。come across は『物・情報をたまたま見つける』が得意（古い写真・変なコメント）。人にばったり会うなら run into が定番や。おまけに come across as 〜 で『〜という印象を与える』の意味もある。",
     examples: [
       { en: "I came across a comment in our code that just says 'sorry'.", ja: "うちのコードで「ごめん」とだけ書かれたコメントに出くわした。" },
       { en: "She came across an old photo and spent the next three hours in 2009.", ja: "彼女は古い写真を偶然見つけて、そのまま3時間、2009年に住んでた。" },
@@ -709,6 +739,7 @@ const WORDS = [
   {
     id: "run into", word: "run into", ipa: "/rʌn ˈɪntuː/", pos: "熟語", cat: "daily",
     meaning: "ばったり会う／（問題に）ぶち当たる",
+    note: "come across と混同注意。run into は『人にばったり会う』と『問題にドンとぶつかる』が得意。走ってて衝突するイメージや。物や情報を偶然見つけるなら come across の出番。",
     examples: [
       { en: "We ran into a problem: the 'quick fix' from 2019 was holding up the entire system.", ja: "問題にぶち当たった。2019年の「応急処置」がシステム全体を支えてたんや。" },
       { en: "I ran into my boss at the gym, and now we both know we only go in January.", ja: "ジムで上司にばったり会うた。お互い1月しか来おへんことがバレた。" },
@@ -718,6 +749,7 @@ const WORDS = [
   {
     id: "put off", word: "put off", ipa: "/pʊt ɔːf/", pos: "熟語", cat: "daily",
     meaning: "先延ばしにする、延期する",
+    note: "procrastinate との違い: put off は『会議を金曜に延期する』みたいに具体的な何かをズラす行為（目的語が要る）。procrastinate は『やるべきことをダラダラ後回しにする癖』そのもの。ちなみに put off には『引かせる・うんざりさせる』の意味もある。",
     examples: [
       { en: "We put off updating the server for two years; the server put off working entirely.", ja: "サーバー更新を2年先延ばしにしたら、サーバーは動くこと自体を先延ばしにしよった。" },
       { en: "I put off replying to the message so long that now I have to pretend I never saw it.", ja: "返信を先延ばしにしすぎて、もう「見てへんかった」ことにするしかない。" },
@@ -727,6 +759,7 @@ const WORDS = [
   {
     id: "figure out", word: "figure out", ipa: "/ˈfɪɡjər aʊt/", pos: "熟語", cat: "daily",
     meaning: "理解する、解決策を見つけ出す",
+    note: "sort out との違い: figure out は頭の中で『理解する・答えを突き止める』（謎解き系）。sort out は手を動かして『整理して解決する』（片付け系）。バグの原因を figure out して、コードを sort out するイメージや。",
     examples: [
       { en: "It took three engineers a full day to figure out the bug was a missing comma.", ja: "エンジニア3人が丸1日かけて突き止めたバグの原因は、カンマ1個の欠落やった。" },
       { en: "I finally figured out the TV remote, and then my family bought a new TV.", ja: "やっとテレビのリモコンを理解した頃に、家族が新しいテレビを買うてきた。" },
@@ -745,6 +778,7 @@ const WORDS = [
   {
     id: "end up", word: "end up", ipa: "/end ʌp/", pos: "熟語", cat: "daily",
     meaning: "結局〜になる、最終的に行き着く",
+    note: "turn out と混同注意。end up は『（紆余曲折の末）最終的に〜の状態になる』で、主語の行き着く結末（end up buying a rice cooker＝結局炊飯器を買った）。turn out は『蓋を開けたら〜と判明』で、事実が明らかになる方や。",
     examples: [
       { en: "We planned a five-minute fix and ended up rewriting half the module at midnight.", ja: "5分で直す予定が、結局深夜にモジュール半分を書き直すハメになった。" },
       { en: "Every group chat about dinner ends up with someone saying 'anything is fine' and rejecting everything.", ja: "晩ご飯のグループチャットは、結局「なんでもええよ」って言いながら全部却下する人で終わる。" },
@@ -754,6 +788,7 @@ const WORDS = [
   {
     id: "turn out", word: "turn out", ipa: "/tɜːrn aʊt/", pos: "熟語", cat: "daily",
     meaning: "結果的に〜やと判明する",
+    note: "end up と混同注意。turn out は『実は〜やったと判明する』（It turned out to be a robot＝正体はロボットやった）。end up は自分が最終的にどうなったか。『判明』の turn out、『結末』の end up で覚えてな。",
     examples: [
       { en: "The 'server issue' turned out to be a cleaning robot unplugging the router every night.", ja: "「サーバー障害」の正体は、毎晩ルーターの電源を抜くお掃除ロボットやと判明した。" },
       { en: "It turns out the restaurant everyone raves about requires a reservation from the previous year.", ja: "みんなが絶賛するあの店、去年から予約が要ると判明した。" },
@@ -799,6 +834,7 @@ const WORDS = [
   {
     id: "procrastinate", word: "procrastinate", ipa: "/proʊˈkræstɪneɪt/", pos: "動詞", cat: "daily",
     meaning: "やるべきことを後回しにする",
+    note: "put off との違い: procrastinate は後回しにする『癖・行動』で目的語なしで使える（I procrastinate a lot）。put off は具体的な予定を延期する（put off the meeting）。SNSでもめっちゃ見かける頻出単語や。",
     examples: [
       { en: "I procrastinated on the report by reorganizing my desktop icons into color-coded folders.", ja: "レポートを後回しにして、デスクトップのアイコンを色別フォルダに整理してた。" },
       { en: "She procrastinates so professionally that she cleans the whole house before every deadline.", ja: "彼女の現実逃避はプロ級で、締切前には必ず家中がピカピカになる。" },
@@ -817,6 +853,7 @@ const WORDS = [
   {
     id: "awkward", word: "awkward", ipa: "/ˈɔːkwərd/", pos: "形容詞", cat: "daily",
     meaning: "気まずい、ぎこちない",
+    note: "2つの顔がある: ①場面が『気まずい』（awkward silence＝気まずい沈黙）②動きや扱いが『ぎこちない・不器用』（awkward dance＝ぎこちないダンス）。日本語の『キョドる』感覚に一番近い英単語や。",
     examples: [
       { en: "The awkward silence after 'any questions?' in an online meeting can last a lifetime.", ja: "オンライン会議の「質問ある人？」の後の気まずい沈黙、あれ体感で一生や。" },
       { en: "We both went in for a handshake, switched to a bow, and ended in an awkward wave.", ja: "お互い握手にいって、お辞儀に切り替えて、最終的に気まずい手の振り合いで終わった。" },
@@ -844,6 +881,7 @@ const WORDS = [
   {
     id: "sort out", word: "sort out", ipa: "/sɔːrt aʊt/", pos: "熟語", cat: "daily",
     meaning: "整理する、問題を解決する",
+    note: "figure out との違い: sort out は『ごちゃごちゃを整理して解決する』で行動寄り。figure out は『考えて解明する』で頭脳寄り。イギリス英語で特によう使われる表現や。",
     examples: [
       { en: "Before we add features, let's sort out why the login page catches fire on Tuesdays.", ja: "新機能の前に、なんでログインページが毎週火曜に燃えるんかを解決しよか。" },
       { en: "I need a weekend to sort out my life, and another weekend to recover from that.", ja: "人生を整理する週末と、その疲れから回復する週末が要る。" },
