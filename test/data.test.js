@@ -1,7 +1,7 @@
 const assert = require("node:assert");
 const { WORDS } = require("../src/data.js");
 
-const EXPECTED = { it: 35, exam: 0, daily: 0 };
+const EXPECTED = { it: 35, exam: 40, daily: 0 };
 
 const ids = new Set();
 for (const w of WORDS) {
