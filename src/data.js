@@ -14,7 +14,7 @@ const WORDS = [
     meaning: "遅延、反応までのタイムラグ",
     examples: [
       { en: "Users complain about 100ms of latency, then wait 10 minutes in line for coffee.", ja: "ユーザーは100ミリ秒の遅延に文句言うくせに、コーヒーには10分並ぶんよな。" },
-      { en: "The latency between my salary and my spending is about three hours.", ja: "給料が入ってから使うまでのレイテンシ、だいたい3時間です。" },
+      { en: "The latency between my salary and my spending is about three hours.", ja: "給料が入ってから使い切るまでの遅延時間、だいたい3時間です。" },
       { en: "Our server latency spikes every day at noon, exactly when everyone opens the lunch menu app.", ja: "うちのサーバー、毎日正午に遅延が跳ね上がる。みんなが弁当アプリ開く時間や。" },
     ],
   },
@@ -31,9 +31,9 @@ const WORDS = [
     id: "scalable", word: "scalable", ipa: "/ˈskeɪləbl/", pos: "形容詞", cat: "it",
     meaning: "規模を増やしても耐えられる、ユーザーやデータが増えてもちゃんと動く",
     examples: [
-      { en: "The startup said their system was scalable, then it crashed when 50 users logged in.", ja: "「うちのシステムはスケーラブルです」って言うてたスタートアップ、ユーザー50人で落ちた。" },
-      { en: "Grandma's curry recipe is perfectly scalable: it feeds four people or forty.", ja: "ばあちゃんのカレーのレシピは完璧にスケーラブルや。4人分でも40人分でも作れる。" },
-      { en: "My excuse for being late is not scalable; I can only use 'train delay' twice a week.", ja: "遅刻の言い訳はスケールせえへん。「電車遅延」は週2回までや。" },
+      { en: "The startup said their system was scalable, then it crashed when 50 users logged in.", ja: "「うちのシステムは利用者が何人増えても大丈夫です」って言うてたスタートアップ、ユーザー50人で落ちた。" },
+      { en: "Grandma's curry recipe is perfectly scalable: it feeds four people or forty.", ja: "ばあちゃんのカレーのレシピは人数が増えても完璧に対応できる。4人分でも40人分でも作れるんや。" },
+      { en: "My excuse for being late is not scalable; I can only use 'train delay' twice a week.", ja: "遅刻の言い訳は回数を増やしていかれへん。「電車遅延」が使えるのは週2回までや。" },
     ],
   },
   {
@@ -67,9 +67,9 @@ const WORDS = [
     id: "refactor", word: "refactor", ipa: "/ˌriːˈfæktər/", pos: "動詞", cat: "it",
     meaning: "リファクタリングする、動きは変えずに中身をきれいに書き直す",
     examples: [
-      { en: "I refactored my code so beautifully that it stopped working.", ja: "コードを美しくリファクタリングしたら、動かんくなった。" },
-      { en: "She refactored her closet: same clothes, but now she can actually find them.", ja: "彼女はクローゼットをリファクタリングした。服は同じやのに、ちゃんと見つかるようになった。" },
-      { en: "Every programmer says 'we'll refactor it later.' Later never comes.", ja: "プログラマーはみんな「後でリファクタリングする」って言う。その「後で」は永遠に来おへん。" },
+      { en: "I refactored my code so beautifully that it stopped working.", ja: "コードを美しく書き直して整理したら、動かんくなった。" },
+      { en: "She refactored her closet: same clothes, but now she can actually find them.", ja: "彼女はクローゼットの中身を整理し直した。服は同じやのに、ちゃんと見つかるようになった。" },
+      { en: "Every programmer says 'we'll refactor it later.' Later never comes.", ja: "プログラマーはみんな「後で書き直してきれいにする」って言う。その「後で」は永遠に来おへん。" },
     ],
   },
   {
@@ -86,8 +86,8 @@ const WORDS = [
     meaning: "処理能力、単位時間あたりにさばける量",
     examples: [
       { en: "We doubled the server's throughput, and marketing immediately promised customers triple.", ja: "サーバーの処理能力を2倍にしたら、マーケが即座に客に3倍を約束しよった。" },
-      { en: "The ramen shop's throughput is amazing: forty customers per hour, one grumpy chef.", ja: "あのラーメン屋のスループットはすごい。1時間に40人、店主は1人で不機嫌。" },
-      { en: "My reading throughput is ten pages per hour; my book-buying throughput is ten books per month.", ja: "読書スループットは1時間10ページ。積読スループットは月10冊。" },
+      { en: "The ramen shop's throughput is amazing: forty customers per hour, one grumpy chef.", ja: "あのラーメン屋の処理能力はすごい。1時間に40人さばく。店主は1人で不機嫌。" },
+      { en: "My reading throughput is ten pages per hour; my book-buying throughput is ten books per month.", ja: "読む処理能力は1時間10ページ。買う処理能力は月10冊。そら積むわ。" },
     ],
   },
   {
@@ -130,9 +130,9 @@ const WORDS = [
     id: "parse", word: "parse", ipa: "/pɑːrs/", pos: "動詞", cat: "it",
     meaning: "解析する、文字列を読み解いて分解する",
     examples: [
-      { en: "The program failed to parse the date because someone typed 'yesterday-ish'.", ja: "誰かが日付欄に「昨日くらい」って入力したせいで、パースが失敗した。" },
-      { en: "I can't parse my boss's one-word replies. Does 'OK.' mean approval or rage?", ja: "上司の一言返信がパースできへん。「OK.」は承認なんか、怒ってんのか。" },
-      { en: "Trying to parse my toddler's story: subject unknown, verb missing, ending is a scream.", ja: "2歳児の話をパースしてみる。主語不明、動詞欠落、結末は絶叫。" },
+      { en: "The program failed to parse the date because someone typed 'yesterday-ish'.", ja: "誰かが日付欄に「昨日くらい」って入力したせいで、プログラムが日付を解析できんかった。" },
+      { en: "I can't parse my boss's one-word replies. Does 'OK.' mean approval or rage?", ja: "上司の一言返信が解読できへん。「OK.」は承認なんか、怒ってんのか。" },
+      { en: "Trying to parse my toddler's story: subject unknown, verb missing, ending is a scream.", ja: "2歳児の話を解読してみる。主語不明、動詞欠落、結末は絶叫。" },
     ],
   },
   {
@@ -157,9 +157,9 @@ const WORDS = [
     id: "iterate", word: "iterate", ipa: "/ˈɪtəreɪt/", pos: "動詞", cat: "it",
     meaning: "繰り返す、少しずつ改善しながら回す",
     examples: [
-      { en: "We iterate on the design every week, which means the logo has been changed 47 times.", ja: "毎週デザインをイテレーションしてる。つまりロゴは47回変わった。" },
-      { en: "My diet plan iterates monthly: version 12 now allows ramen on days ending in 'y'.", ja: "ダイエット計画は毎月イテレーションしてる。バージョン12では曜日名に「曜日」が付く日はラーメンOKになった。" },
-      { en: "Babies iterate on walking: fall, adjust, fall again, ship it anyway.", ja: "赤ちゃんは歩行をイテレーションする。転ぶ、調整、また転ぶ、それでもリリース。" },
+      { en: "We iterate on the design every week, which means the logo has been changed 47 times.", ja: "毎週デザインの改良を繰り返してる。つまりロゴは47回変わった。" },
+      { en: "My diet plan iterates monthly: version 12 now allows ramen on days ending in 'y'.", ja: "ダイエット計画は毎月改訂を繰り返してる。バージョン12では曜日名に「曜日」が付く日はラーメンOKになった。" },
+      { en: "Babies iterate on walking: fall, adjust, fall again, ship it anyway.", ja: "赤ちゃんは歩行の改善を繰り返す。転ぶ、調整、また転ぶ、それでもリリース。" },
     ],
   },
   {
@@ -175,8 +175,8 @@ const WORDS = [
     id: "fallback", word: "fallback", ipa: "/ˈfɔːlbæk/", pos: "名詞", cat: "it",
     meaning: "代替手段、アカンかったとき用の逃げ道",
     examples: [
-      { en: "If the payment API dies, our fallback is a very apologetic error message.", ja: "決済APIが死んだときのフォールバックは、めっちゃ謝ってるエラーメッセージです。" },
-      { en: "My career fallback plan is opening a curry shop. Every engineer has one.", ja: "キャリアのフォールバックはカレー屋開業や。エンジニアはみんな一個持ってる。" },
+      { en: "If the payment API dies, our fallback is a very apologetic error message.", ja: "決済APIが死んだときの代替手段は、めっちゃ謝ってるエラーメッセージです。" },
+      { en: "My career fallback plan is opening a curry shop. Every engineer has one.", ja: "キャリアの保険はカレー屋開業や。エンジニアはみんな一個持ってる。" },
       { en: "When the projector failed, the fallback was drawing the slides on a whiteboard. Badly.", ja: "プロジェクターが壊れたときの代替手段は、スライドをホワイトボードに手描きすることやった。下手くそに。" },
     ],
   },
@@ -265,8 +265,8 @@ const WORDS = [
     id: "escalate", word: "escalate", ipa: "/ˈeskəleɪt/", pos: "動詞", cat: "it",
     meaning: "上にあげる、エスカレする／深刻化する",
     examples: [
-      { en: "The ticket escalated from 'minor issue' to 'CEO is calling' in twenty minutes.", ja: "そのチケット、20分で「軽微な問題」から「CEOから電話」にエスカレートした。" },
-      { en: "If the customer says the magic word 'lawyer', escalate immediately.", ja: "客が魔法の言葉「弁護士」を口にしたら、即エスカレやで。" },
+      { en: "The ticket escalated from 'minor issue' to 'CEO is calling' in twenty minutes.", ja: "そのチケット、20分で「軽微な問題」から「CEOから電話」に発展した。" },
+      { en: "If the customer says the magic word 'lawyer', escalate immediately.", ja: "客が魔法の言葉「弁護士」を口にしたら、即上に報告やで。" },
       { en: "It started as a debate about tabs vs. spaces and escalated into two teams not sharing snacks.", ja: "タブ派スペース派論争から始まって、お菓子を分け合わへん2大派閥に発展した。" },
     ],
   },
@@ -303,7 +303,7 @@ const WORDS = [
     examples: [
       { en: "Server performance deteriorated slowly, so nobody noticed until it took a minute to load the login page.", ja: "サーバー性能がじわじわ劣化して、ログイン画面に1分かかるまで誰も気づかんかった。" },
       { en: "The meeting deteriorated from 'quarterly strategy' into an argument about the office thermostat.", ja: "会議は「四半期戦略」からオフィスのエアコン設定温度をめぐる口論に劣化した。" },
-      { en: "My handwriting deteriorated so much that even I can't parse my shopping list.", ja: "字が劣化しすぎて、自分の買い物メモが自分でもパースできへん。" },
+      { en: "My handwriting deteriorated so much that even I can't parse my shopping list.", ja: "字が劣化しすぎて、自分の買い物メモが自分でも解読できへん。" },
     ],
   },
   {
