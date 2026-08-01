@@ -87,6 +87,11 @@ button:focus-visible, select:focus-visible, input:focus-visible {
 .ipa { color: var(--muted); margin: 3px 0 12px; font-size: 15px; }
 .pos { margin-left: 8px; font-size: 12px; border: 1px solid var(--line); border-radius: 6px; padding: 1px 7px; letter-spacing: .05em; }
 .meaning { font-size: 18px; font-weight: 700; margin: 0 0 16px; }
+.note {
+  font-size: 14px; line-height: 1.7; margin: 0 0 16px;
+  background: var(--bg); border-left: 3px solid var(--weak);
+  border-radius: 0 10px 10px 0; padding: 10px 12px;
+}
 .examples { border-top: 1px dashed var(--line); padding-top: 12px; display: grid; gap: 14px; }
 .example .en { margin: 0; font-size: 15px; }
 .example .ja { margin: 3px 0 0; font-size: 14px; color: var(--muted); }

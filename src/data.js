@@ -679,7 +679,8 @@ const WORDS = [
   // ============ 日常会話・熟語 (25語) ============
   {
     id: "as long as", word: "as long as", ipa: "/əz lɔːŋ əz/", pos: "熟語", cat: "daily",
-    meaning: "〜する限り、〜でさえあれば",
+    meaning: "〜しさえすれば、〜という条件を満たしてる間は【条件】",
+    note: "「条件」を表す方。『〜しさえすれば』『〜の状態が続く間は』で、if（もし〜なら）に近い。As long as the tests pass ＝ テストが通ってさえいれば。もともと時間の長さ（〜する間ずっと）から来てるイメージや。「範囲」を表す as far as と混同注意！",
     examples: [
       { en: "As long as the tests pass, I don't ask how the code works. Some mysteries deserve respect.", ja: "テストが通ってる限り、コードの仕組みは聞かへん。敬意を払うべき謎もあるんや。" },
       { en: "You can borrow my charger as long as you return it, unlike the last three people.", ja: "返してくれるんやったら充電器貸すで。前の3人とは違うことを祈るわ。" },
@@ -688,7 +689,8 @@ const WORDS = [
   },
   {
     id: "as far as", word: "as far as", ipa: "/əz fɑːr əz/", pos: "熟語", cat: "daily",
-    meaning: "〜の限りでは、〜に関する限り",
+    meaning: "〜の範囲では、〜の届く限りでは【範囲】",
+    note: "「範囲」を表す方。『私の知る限り＝私の知識の範囲では』みたいに、知識や視界がどこまで届くかを区切る。as far as I know（私の知る限り）が鉄板フレーズ。もともと距離（どこまで遠く）から来てるイメージや。「条件」を表す as long as と混同注意！",
     examples: [
       { en: "As far as I know, nobody has ever read page two of the terms of service.", ja: "私の知る限り、利用規約の2ページ目を読んだ人類はおらん。" },
       { en: "As far as the customer is concerned, the app is broken if the button is slightly blue.", ja: "客からしたら、ボタンの青がちょっと違うだけで「アプリが壊れてる」ことになる。" },

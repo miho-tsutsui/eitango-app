@@ -99,6 +99,7 @@ function renderCard() {
     <h2 class="word">${esc(w.word)} ${speakBtn(w.word)}</h2>
     <p class="ipa">${esc(w.ipa)} <span class="pos">${esc(w.pos)}</span></p>
     <p class="meaning">${esc(w.meaning)}</p>
+    ${w.note ? `<p class="note">💡 ${esc(w.note)}</p>` : ""}
     <div class="examples">
       ${w.examples.map((ex) => `
         <div class="example">
