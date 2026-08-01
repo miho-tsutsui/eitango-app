@@ -161,6 +161,8 @@ button:focus-visible, select:focus-visible, input:focus-visible {
   box-shadow: 0 10px 30px rgba(26, 31, 60, .25);
 }
 .primary-btn.secondary { background: transparent; color: var(--accent); border: 2px solid var(--accent); }
+.save-chunk.done { background: var(--ok); border-color: var(--ok); color: #fff; }
+.save-chunk:disabled { opacity: .6; }
 #wall-gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
 #wall-gallery .quiz-note, .wall-save-row { grid-column: 1 / -1; }
 .wall-save-row { display: grid; gap: 8px; }
@@ -242,13 +244,12 @@ button:focus-visible, select:focus-visible, input:focus-visible {
       <details class="wall-guide">
         <summary>📱 iPhoneでの設定手順</summary>
         <ol>
-          <li>「まとめて生成」→「📥 写真に保存」ボタン → 保存の確認が出るたびにOKする（画像は「ファイル」アプリの「ダウンロード」に入る）</li>
-          <li>「ファイル」アプリ →「ダウンロード」→ 右上「…」→「選択」で画像を全部選ぶ → 共有 →「<b>画像を保存</b>」で写真アプリへ</li>
+          <li>「まとめて生成」→「📥 写真に保存（全◯枚）」→ 共有シートで「<b>画像を保存</b>」を選ぶと、写真アプリにまとめて入る</li>
           <li>「写真」アプリでアルバムを作って（例:「単語帳」）、保存した画像を全部入れる</li>
           <li>設定 → 壁紙 → 「+ 新しい壁紙を追加」→「写真シャッフル」→ アルバムから写真を選ぶ → 頻度を「<b>ロック時</b>」にする</li>
           <li>これで画面を点けるたびに新しい単語カードが表示されるで🎉</li>
         </ol>
-        <p>💡 まずは「⭐苦手だけ」やカテゴリ絞り込みで枚数を減らして作るのがオススメや（保存の確認が1枚ずつ出るため）。</p>
+        <p>💡 一括保存がうまくいかへんときは、下に出る分割ボタン（25枚ずつ）を1個ずつ押してな。保存できたボタンは✅になる。</p>
         <p>覚えた単語を入れ替えたいときは、画像を再生成してアルバムを更新してな。</p>
       </details>
     </div>
@@ -1530,8 +1531,12 @@ function drawWallpaper(ctx, w) {
   }
 }
 
+// JPEGにするのはサイズ対策: 全100枚を1回の共有シートでまとめて渡せるようにする
+const WALL_TYPE = "image/jpeg";
+const WALL_QUALITY = 0.92;
+
 function fileName(w) {
-  return "tango_" + w.id.replace(/[^a-z0-9]+/gi, "_") + ".png";
+  return "tango_" + w.id.replace(/[^a-z0-9]+/gi, "_") + ".jpg";
 }
 
 function renderWallPreview() {
@@ -1604,12 +1609,14 @@ async function capSave(name, blob) {
 const FILES_TO_PHOTOS_GUIDE =
   '<br>📷 写真アプリに入れるには: <b>「ファイル」アプリ →「ダウンロード」</b>を開く → 右上「…」→「選択」で画像を全部選ぶ → 共有ボタン → <b>「画像を保存」</b>やで。';
 
-// 保存経路: ①OS共有シート → ②claude.ai保存API → ③通常ダウンロード。結果は必ず画面に出す
+// 保存経路: ①OS共有シート → ②claude.ai保存API → ③通常ダウンロード。結果は必ず画面に出す。成功でtrue
+let shareBusy = false;
 async function saveWithFeedback(files, blobs) {
   const res = await shareFiles(files);
   if (res.ok) {
-    if (!res.aborted) wallStatus("共有シートで<b>「画像を保存」</b>を選んでな。写真アプリに入るで。");
-    return;
+    if (res.aborted) { wallStatus("キャンセルしたみたいや。もう一回押したら再開できるで。"); return false; }
+    wallStatus("共有シートで<b>「画像を保存」</b>を選んでな。写真アプリに入るで。");
+    return true;
   }
   if (capDownloads()) {
     let saved = 0;
@@ -1623,19 +1630,20 @@ async function saveWithFeedback(files, blobs) {
       if (r.ok) { saved++; continue; }
       if (r.why === "declined") {
         wallStatus(saved > 0 ? `${saved}枚保存したところでやめたで。` + FILES_TO_PHOTOS_GUIDE : "保存をキャンセルしたみたいや。");
-        return;
+        return false;
       }
       wallStatus(`保存でエラーが出た（原因: ${r.why}）。${saved}枚は保存済みや。` + (saved > 0 ? FILES_TO_PHOTOS_GUIDE : ""));
-      return;
+      return false;
     }
     wallStatus(`✅ ${saved}枚保存できたで！iPhoneやと「ファイル」アプリの「ダウンロード」に入ってる。` + FILES_TO_PHOTOS_GUIDE);
-    return;
+    return true;
   }
   for (const b of blobs) {
     downloadBlob(b.blob, b.name);
     await new Promise((r) => setTimeout(r, 250));
   }
   wallStatus("ダウンロード保存にしたで（共有シート不可: " + res.why + "）。iPhoneなら「ファイル」アプリ →「ダウンロード」、PCならダウンロードフォルダに入ってる。");
+  return false;
 }
 
 document.getElementById("wall-save-btn").addEventListener("click", () => {
@@ -1644,8 +1652,8 @@ document.getElementById("wall-save-btn").addEventListener("click", () => {
   const w = words[wallIndex];
   wallCanvas.toBlob((blob) => {
     const name = fileName(w);
-    saveWithFeedback([new File([blob], name, { type: "image/png" })], [{ blob, name }]);
-  }, "image/png");
+    saveWithFeedback([new File([blob], name, { type: WALL_TYPE })], [{ blob, name }]);
+  }, WALL_TYPE, WALL_QUALITY);
 });
 
 const SHARE_CHUNK = 25;
@@ -1666,37 +1674,59 @@ document.getElementById("wall-gallery-btn").addEventListener("click", async () =
   const octx = off.getContext("2d");
   for (let i = 0; i < words.length; i++) {
     drawWallpaper(octx, words[i]);
-    const blob = await new Promise((res) => off.toBlob(res, "image/png"));
+    const blob = await new Promise((res) => off.toBlob(res, WALL_TYPE, WALL_QUALITY));
     galleryImgs.push({ url: URL.createObjectURL(blob), blob, w: words[i] });
     gallery.firstChild.textContent = "生成中… " + (i + 1) + " / " + words.length;
     await new Promise((r) => setTimeout(r, 0));
   }
+  const total = galleryImgs.length;
   const chunks = [];
-  for (let i = 0; i < galleryImgs.length; i += SHARE_CHUNK) {
-    chunks.push([i, Math.min(i + SHARE_CHUNK, galleryImgs.length)]);
+  for (let i = 0; i < total; i += SHARE_CHUNK) {
+    chunks.push([i, Math.min(i + SHARE_CHUNK, total)]);
+  }
+  let buttons = `<button class="primary-btn save-chunk" data-from="0" data-to="${total}">📥 写真に保存（全${total}枚）</button>`;
+  if (chunks.length > 1) {
+    buttons += "<p class='quiz-note'>一括でうまくいかへんときは、こっちで少しずつ保存してな（保存できたボタンは✅になるで）:</p>" +
+      chunks.map(([from, to]) =>
+        `<button class="primary-btn secondary save-chunk" data-from="${from}" data-to="${to}">📥 ${from + 1}〜${to}枚目</button>`
+      ).join("");
   }
   gallery.innerHTML =
     "<p class='quiz-note'>下のボタン → 共有シートで<b>「画像を保存」</b>を選ぶと写真アプリに入るで。画像を1枚だけ保存したいときは、その画像をタップしてな。</p>" +
-    "<div class='wall-save-row'>" +
-    chunks.map(([from, to]) =>
-      `<button class="primary-btn save-chunk" data-from="${from}" data-to="${to}">📥 写真に保存${chunks.length > 1 ? `（${from + 1}〜${to}枚目）` : `（${to}枚）`}</button>`
-    ).join("") +
-    "</div>" +
+    "<div class='wall-save-row'>" + buttons + "</div>" +
     galleryImgs.map((x, i) => `<img class="wall-thumb" src="${x.url}" data-i="${i}" alt="${esc(x.w.word)}">`).join("");
   gallery.querySelectorAll(".save-chunk").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const slice = galleryImgs.slice(Number(btn.dataset.from), Number(btn.dataset.to));
-      saveWithFeedback(
-        slice.map((x) => new File([x.blob], fileName(x.w), { type: "image/png" })),
-        slice.map((x) => ({ blob: x.blob, name: fileName(x.w) }))
-      );
+    btn.addEventListener("click", async () => {
+      if (shareBusy) return;
+      shareBusy = true;
+      btn.disabled = true;
+      try {
+        const slice = galleryImgs.slice(Number(btn.dataset.from), Number(btn.dataset.to));
+        const ok = await saveWithFeedback(
+          slice.map((x) => new File([x.blob], fileName(x.w), { type: WALL_TYPE })),
+          slice.map((x) => ({ blob: x.blob, name: fileName(x.w) }))
+        );
+        if (ok) {
+          btn.classList.add("done");
+          btn.textContent = btn.textContent.replace("📥", "✅") + " 保存済み";
+        }
+      } finally {
+        btn.disabled = false;
+        shareBusy = false;
+      }
     });
   });
   gallery.querySelectorAll(".wall-thumb").forEach((img) => {
-    img.addEventListener("click", () => {
-      const x = galleryImgs[Number(img.dataset.i)];
-      const name = fileName(x.w);
-      saveWithFeedback([new File([x.blob], name, { type: "image/png" })], [{ blob: x.blob, name }]);
+    img.addEventListener("click", async () => {
+      if (shareBusy) return;
+      shareBusy = true;
+      try {
+        const x = galleryImgs[Number(img.dataset.i)];
+        const name = fileName(x.w);
+        await saveWithFeedback([new File([x.blob], name, { type: WALL_TYPE })], [{ blob: x.blob, name }]);
+      } finally {
+        shareBusy = false;
+      }
     });
   });
   galleryBusy = false;
